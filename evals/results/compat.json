@@ -1,0 +1,722 @@
+{
+  "classifier": "compat",
+  "model": "protected.Claude-Haiku-4.5",
+  "data": "tickets.jsonl",
+  "overall": {
+    "n": 48,
+    "correct": 47,
+    "accuracy": 0.979,
+    "per_category": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "support": 8
+      },
+      "outage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8
+      },
+      "account_access": {
+        "precision": 0.889,
+        "recall": 1.0,
+        "support": 8
+      },
+      "hardware": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8
+      },
+      "general": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 8
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 7,
+        "outage": 0,
+        "account_access": 1,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 8,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "account_access": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 8,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 8,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 8,
+        "general": 0
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 8
+      }
+    }
+  },
+  "dev": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1.0,
+    "per_category": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "outage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "account_access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "hardware": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "general": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 5,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 5,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "account_access": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 5,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 5,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 5,
+        "general": 0
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 5
+      }
+    }
+  },
+  "heldout": {
+    "n": 18,
+    "correct": 17,
+    "accuracy": 0.944,
+    "per_category": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "support": 3
+      },
+      "outage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      },
+      "account_access": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "support": 3
+      },
+      "hardware": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      },
+      "general": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 2,
+        "outage": 0,
+        "account_access": 1,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 3,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "account_access": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 3,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 3,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 3,
+        "general": 0
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 3
+      }
+    }
+  },
+  "by_difficulty": {
+    "dev_easy": {
+      "n": 18,
+      "correct": 18,
+      "accuracy": 1.0
+    },
+    "dev_hard": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0
+    },
+    "heldout_easy": {
+      "n": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    },
+    "heldout_hard": {
+      "n": 12,
+      "correct": 11,
+      "accuracy": 0.917
+    }
+  },
+  "predictions": [
+    {
+      "id": "E01",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer reports duplicate charges and requests a refund."
+    },
+    {
+      "id": "E02",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer is reporting an incorrect tax rate on their invoice and requesting correction."
+    },
+    {
+      "id": "E03",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer is requesting a receipt for a payment, which is a billing-related document request."
+    },
+    {
+      "id": "E04",
+      "split": "dev",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer was charged after cancellation and is requesting a refund for an erroneous payment."
+    },
+    {
+      "id": "E05",
+      "split": "dev",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer is reporting that their bill did not decrease after removing four people from their account."
+    },
+    {
+      "id": "E06",
+      "split": "heldout",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer needs to update their payment method to prevent renewal failure."
+    },
+    {
+      "id": "E07",
+      "split": "heldout",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "Customer was charged full price instead of having the promo code discount applied to their account."
+    },
+    {
+      "id": "E08",
+      "split": "heldout",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "account_access",
+      "correct": false,
+      "reason": "Customer cannot access their account due to suspension and needs the payment issue resolved to regain access."
+    },
+    {
+      "id": "E09",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer reports the dashboard is unavailable with 503 errors affecting their team."
+    },
+    {
+      "id": "E10",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer is reporting widespread API timeouts indicating a potential service outage."
+    },
+    {
+      "id": "E11",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer reports service is not loading despite status page showing all systems operational, indicating a potential outage."
+    },
+    {
+      "id": "E12",
+      "split": "dev",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer reports login page gateway error affecting multiple users, indicating a service outage."
+    },
+    {
+      "id": "E13",
+      "split": "dev",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer is reporting significant performance degradation affecting all users in their region, which indicates a service outage or infrastructure issue."
+    },
+    {
+      "id": "E14",
+      "split": "heldout",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer reports a service failure where notification emails are not being delivered while other email functions work normally."
+    },
+    {
+      "id": "E15",
+      "split": "heldout",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "Customer is reporting a widespread service failure affecting data sync functionality with error 502 indicating a server-side issue."
+    },
+    {
+      "id": "E16",
+      "split": "heldout",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "The checkout/payments page is experiencing a server error affecting all customers, indicating a service outage."
+    },
+    {
+      "id": "E17",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer cannot access their account due to a forgotten password and non-functioning password reset."
+    },
+    {
+      "id": "E18",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer cannot access their account due to being locked out after multiple failed login attempts."
+    },
+    {
+      "id": "E19",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer cannot access their account due to lost 2FA authenticator app on their old phone."
+    },
+    {
+      "id": "E20",
+      "split": "dev",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer cannot sign in to their account on a new device due to unrecognized device rejection."
+    },
+    {
+      "id": "E21",
+      "split": "dev",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer needs to regain access to admin settings after losing the account owner."
+    },
+    {
+      "id": "E22",
+      "split": "heldout",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer cannot access their account due to SSO authentication failure."
+    },
+    {
+      "id": "E23",
+      "split": "heldout",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer needs help changing their email address and regaining access to their account due to inability to receive verification codes."
+    },
+    {
+      "id": "E24",
+      "split": "heldout",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "Customer needs permission granted to access the billing section of the portal."
+    },
+    {
+      "id": "E25",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a defective card reader device that won't power on despite troubleshooting attempts."
+    },
+    {
+      "id": "E26",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a mechanical issue with their printer that persists after troubleshooting."
+    },
+    {
+      "id": "E27",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer received a defective tablet with a cracked screen and needs a replacement."
+    },
+    {
+      "id": "E28",
+      "split": "dev",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a malfunctioning barcode scanner device that won't pair and shows error indicators."
+    },
+    {
+      "id": "E29",
+      "split": "dev",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting degraded battery performance on their handheld device."
+    },
+    {
+      "id": "E30",
+      "split": "heldout",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a malfunctioning router with recurring reboots and power issues."
+    },
+    {
+      "id": "E31",
+      "split": "heldout",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a defective headset with audio issues and requesting a return or replacement."
+    },
+    {
+      "id": "E32",
+      "split": "heldout",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "Customer is reporting a malfunctioning physical device (kiosk) with display and fan issues that requires hardware repair or replacement."
+    },
+    {
+      "id": "E33",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting to cancel their subscription."
+    },
+    {
+      "id": "E34",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting to close their account and delete associated data due to business shutdown."
+    },
+    {
+      "id": "E35",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting to not renew their contract, which is a cancellation action."
+    },
+    {
+      "id": "E36",
+      "split": "dev",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting to cancel their service and receive a refund for unused months."
+    },
+    {
+      "id": "E37",
+      "split": "dev",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting to end their service and switch to another provider."
+    },
+    {
+      "id": "E38",
+      "split": "heldout",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer wants to stop their plan due to non-use."
+    },
+    {
+      "id": "E39",
+      "split": "heldout",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer is requesting termination due to pricing concerns and asking how to cancel their service."
+    },
+    {
+      "id": "E40",
+      "split": "heldout",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "Customer wants to close their account before the trial period ends to avoid being charged."
+    },
+    {
+      "id": "E41",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking about a product feature (data export functionality) that doesn't fit into other specific categories."
+    },
+    {
+      "id": "E42",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is requesting a new feature that doesn't fall under billing, outage, account access, hardware, or cancellation issues."
+    },
+    {
+      "id": "E43",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking about training and onboarding services, which is a general inquiry not related to billing, outages, account access, hardware, or cancellation."
+    },
+    {
+      "id": "E44",
+      "split": "dev",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking a pre-sales question about pricing tier differences and is not yet a customer."
+    },
+    {
+      "id": "E45",
+      "split": "dev",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking a product feature question about password policy configuration."
+    },
+    {
+      "id": "E46",
+      "split": "heldout",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is providing positive feedback with no action required."
+    },
+    {
+      "id": "E47",
+      "split": "heldout",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking about scheduled maintenance and service availability planning."
+    },
+    {
+      "id": "E48",
+      "split": "heldout",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "Customer is asking a pre-purchase product compatibility question about card reader functionality with tablets."
+    }
+  ]
+}
