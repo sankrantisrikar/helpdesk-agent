@@ -3,6 +3,7 @@
   python -m evals.run_eval                      # rules baseline, all splits
   python -m evals.run_eval --split dev          # use this split when changing the rules
   python -m evals.run_eval --classifier llm     # needs ANTHROPIC_API_KEY; not yet run by the author
+  python -m evals.run_eval --classifier compat  # any OpenAI-compatible API: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 
 Prints accuracy, per-category precision and recall, and a confusion matrix.
 Writes the same numbers to evals/results/<classifier>.json.
@@ -58,7 +59,7 @@ def print_report(title: str, result: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate ticket classification.")
-    parser.add_argument("--classifier", choices=["rules", "llm"], default="rules")
+    parser.add_argument("--classifier", choices=["rules", "llm", "compat"], default="rules")
     parser.add_argument("--split", choices=["all", "dev", "heldout"], default="all")
     parser.add_argument("--data", default=str(HERE / "tickets.jsonl"))
     parser.add_argument("--out", help="result file (default: evals/results/<classifier>.json)")

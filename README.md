@@ -166,3 +166,15 @@ evals/      tickets.jsonl, run_eval.py, results/
 tests/      pytest suite
 docs/       discovery.md, decisions.md, runbook.md
 ```
+
+## Running the LLM version with another provider
+
+The `compat` classifier sends the same prompts to any OpenAI-compatible chat completions API.
+It is tested with a fake transport only. It has not been run against a real provider yet.
+
+```
+export LLM_API_KEY=your_key
+export LLM_BASE_URL=https://your-provider.example/v1
+export LLM_MODEL=your-model-name
+python -m evals.run_eval --classifier compat
+```

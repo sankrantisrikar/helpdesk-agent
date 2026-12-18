@@ -177,9 +177,51 @@ class LLMClassifier:
             "\n\n[Draft written by the agent. Review before sending.]"
 
 
+class OpenAICompatClassifier(LLMClassifier):
+    """Same prompts and parsing, sent to any OpenAI-compatible chat completions endpoint.
+
+    Reads LLM_API_KEY, LLM_BASE_URL (for example https://api.example.com/v1) and LLM_MODEL.
+    Uses only the standard library, so no extra SDK is needed.
+    """
+
+    name = "compat"
+
+    def __init__(self, post=None, model: str | None = None):
+        self.model = model or os.environ.get("LLM_MODEL", "")
+        self.base_url = os.environ.get("LLM_BASE_URL", "").rstrip("/")
+        self.api_key = os.environ.get("LLM_API_KEY", "")
+        if post is None:
+            missing = [n for n, v in (("LLM_API_KEY", self.api_key), ("LLM_BASE_URL", self.base_url),
+                                      ("LLM_MODEL", self.model)) if not v]
+            if missing:
+                raise RuntimeError("not set: " + ", ".join(missing) + "; the compat classifier cannot run")
+            post = self._http_post
+        self._post = post
+
+    def _http_post(self, payload: dict) -> dict:
+        import urllib.request
+
+        request = urllib.request.Request(
+            self.base_url + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.api_key})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def _ask(self, system: str, user: str, max_tokens: int) -> str:
+        data = self._post({"model": self.model, "max_tokens": max_tokens, "temperature": 0,
+                           "messages": [{"role": "system", "content": system},
+                                        {"role": "user", "content": user}]})
+        try:
+            return (data["choices"][0]["message"]["content"] or "").strip()
+        except (KeyError, IndexError, TypeError):
+            return ""
+
+
 def get_classifier(name: str) -> Classifier:
     if name == "rules":
         return RulesClassifier()
     if name == "llm":
         return LLMClassifier()
-    raise ValueError(f"unknown classifier '{name}'; use 'rules' or 'llm'")
+    if name == "compat":
+        return OpenAICompatClassifier()
+    raise ValueError(f"unknown classifier '{name}'; use 'rules', 'llm' or 'compat'")

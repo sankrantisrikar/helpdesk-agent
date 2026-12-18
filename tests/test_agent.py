@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import anyio
 import pytest
 
-from agent.classifier import CATEGORIES, LLMClassifier, RulesClassifier
+from agent.classifier import CATEGORIES, LLMClassifier, OpenAICompatClassifier, RulesClassifier
 from agent.run import StepLimitExceeded, ToolCallError, ToolRunner, triage
 from evals.run_eval import HERE, load_tickets, score
 
@@ -101,3 +101,22 @@ def test_eval_dataset_and_scoring():
     assert result["per_category"]["billing"] == {"precision": 1.0, "recall": 0.5, "support": 2}
     assert result["per_category"]["outage"]["precision"] == 0.5
     assert result["confusion_matrix"]["billing"]["outage"] == 1
+
+
+def test_compat_adapter_sends_chat_request_and_parses_reply(monkeypatch):
+    sent = []
+
+    def post(payload):
+        sent.append(payload)
+        return {"choices": [{"message": {"content": '{"category": "billing", "reason": "charged twice"}'}}]}
+
+    compat = OpenAICompatClassifier(post=post, model="some-model")
+    result = compat.classify("Charged twice", "I was billed two times this month.")
+    assert result.category == "billing"
+    assert sent[0]["model"] == "some-model"
+    assert [m["role"] for m in sent[0]["messages"]] == ["system", "user"]
+    assert OpenAICompatClassifier(post=lambda p: {"error": "bad"}, model="m").classify("s", "b").category == "general"
+    for name in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(RuntimeError):
+        OpenAICompatClassifier()
