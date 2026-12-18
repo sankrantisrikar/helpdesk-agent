@@ -82,7 +82,8 @@ Measured with `python -m evals.run_eval` in the build environment (Python 3.13):
 | Classifier | Dev accuracy (30) | Held-out accuracy (18) | Overall (48) |
 |---|---|---|---|
 | Rules baseline | 0.967 (29/30) | 0.611 (11/18) | 0.833 (40/48) |
-| LLM adapter (`--classifier llm`) | not yet run | not yet run | not yet run |
+| Claude Haiku 4.5 (`--classifier compat`) | 1.000 (30/30) | 0.944 (17/18) | 0.979 (47/48) |
+| Anthropic SDK adapter (`--classifier llm`) | not yet run | not yet run | not yet run |
 
 Rules baseline by difficulty:
 
@@ -110,6 +111,9 @@ How to read these numbers:
 - The rules were frozen before the first held-out run and were not changed after it.
 - The held-out split is not fully blind. The same author wrote the tickets and the rules. Treat 0.611 as optimistic.
 - 18 held-out tickets is a small sample. One ticket moves accuracy by about 5.6 points.
+- The Claude Haiku 4.5 row is one run on 2026-12-18 through a university OpenAI-compatible gateway, with temperature 0. It got 17 of 18 held-out tickets against 11 of 18 for the rules. Its one miss was a hard billing ticket labelled account_access. The rules make the same kind of mistake on that category pair.
+- The model fixed the rules' weakest category. Held-out cancellation recall went from 1 of 3 to 3 of 3.
+- This is one model, one run and a small set. It shows the direction, not a precise accuracy.
 - The eval measures classification only. Draft reply quality is not measured.
 
 To run the LLM version with your own key:
@@ -134,8 +138,9 @@ python -m evals.run_eval --classifier llm    # writes evals/results/llm.json
 
 ## Known limitations
 
-- **The LLM adapter is untested against the real API.** There was no API key in the build environment. Its parsing and fallback logic is tested with a fake client only. The request shape, the model id and the output quality are unverified.
-- **The Dockerfile and the GitHub Actions workflow have not been executed.** No Docker daemon or CI runner was available.
+- **The Anthropic SDK adapter (`llm`) is untested against the real API.** Its parsing and fallback logic is tested with a fake client only. The `compat` adapter is the one that has been run for real.
+- **Draft replies from the model have not been evaluated.** Only classification was measured.
+- **The Docker image is built in CI but not run there.** GitHub Actions runs the tests and builds the image on every push.
 - **The approver name is self-declared.** The CLI records whatever `--approver` says. There is no login.
 - **The gate is at the MCP boundary, not at the database.** Anyone with file access to the SQLite database can bypass it. In production the agent process should not have database credentials at all.
 - **`agent.run --all` reads the database directly** to build its list of unclassified tickets. All ticket reads and writes after that go through MCP. A `list_unclassified` tool would remove this shortcut.
@@ -149,7 +154,7 @@ python -m evals.run_eval --classifier llm    # writes evals/results/llm.json
 
 ## What to build next
 
-1. Run the LLM adapter on the eval set and compare it with the rules baseline on the held-out split.
+1. Run a second model family on the same split, to check the result is not tied to one vendor.
 2. Write a larger held-out set by a second author, so the split is blind.
 3. Add an eval for draft replies (a rubric scored by a person, then by a model).
 4. Add real reviewer identity (SSO or signed tokens) to the approval step.
@@ -170,7 +175,8 @@ docs/       discovery.md, decisions.md, runbook.md
 ## Running the LLM version with another provider
 
 The `compat` classifier sends the same prompts to any OpenAI-compatible chat completions API.
-It is tested with a fake transport only. It has not been run against a real provider yet.
+It has been run once for real, against Claude Haiku 4.5 through a university gateway (results above).
+That run needed two fixes found along the way: a named user agent, because the gateway rejected Python's default with 403, and support for event-stream replies.
 
 ```
 export LLM_API_KEY=your_key
