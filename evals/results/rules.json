@@ -1,0 +1,722 @@
+{
+  "classifier": "rules",
+  "model": null,
+  "data": "tickets.jsonl",
+  "overall": {
+    "n": 48,
+    "correct": 40,
+    "accuracy": 0.833,
+    "per_category": {
+      "billing": {
+        "precision": 0.778,
+        "recall": 0.875,
+        "support": 8
+      },
+      "outage": {
+        "precision": 0.875,
+        "recall": 0.875,
+        "support": 8
+      },
+      "account_access": {
+        "precision": 0.857,
+        "recall": 0.75,
+        "support": 8
+      },
+      "hardware": {
+        "precision": 0.778,
+        "recall": 0.875,
+        "support": 8
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "support": 8
+      },
+      "general": {
+        "precision": 0.778,
+        "recall": 0.875,
+        "support": 8
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 7,
+        "outage": 0,
+        "account_access": 1,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 7,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 1
+      },
+      "account_access": {
+        "billing": 1,
+        "outage": 0,
+        "account_access": 6,
+        "hardware": 1,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 1,
+        "account_access": 0,
+        "hardware": 7,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 1,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 6,
+        "general": 1
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 1,
+        "cancellation": 0,
+        "general": 7
+      }
+    }
+  },
+  "dev": {
+    "n": 30,
+    "correct": 29,
+    "accuracy": 0.967,
+    "per_category": {
+      "billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "outage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "account_access": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 5
+      },
+      "hardware": {
+        "precision": 0.833,
+        "recall": 1.0,
+        "support": 5
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      },
+      "general": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 5,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 5,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "account_access": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 4,
+        "hardware": 1,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 5,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 5,
+        "general": 0
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 5
+      }
+    }
+  },
+  "heldout": {
+    "n": 18,
+    "correct": 11,
+    "accuracy": 0.611,
+    "per_category": {
+      "billing": {
+        "precision": 0.5,
+        "recall": 0.667,
+        "support": 3
+      },
+      "outage": {
+        "precision": 0.667,
+        "recall": 0.667,
+        "support": 3
+      },
+      "account_access": {
+        "precision": 0.667,
+        "recall": 0.667,
+        "support": 3
+      },
+      "hardware": {
+        "precision": 0.667,
+        "recall": 0.667,
+        "support": 3
+      },
+      "cancellation": {
+        "precision": 1.0,
+        "recall": 0.333,
+        "support": 3
+      },
+      "general": {
+        "precision": 0.5,
+        "recall": 0.667,
+        "support": 3
+      }
+    },
+    "confusion_matrix": {
+      "billing": {
+        "billing": 2,
+        "outage": 0,
+        "account_access": 1,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "outage": {
+        "billing": 0,
+        "outage": 2,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 1
+      },
+      "account_access": {
+        "billing": 1,
+        "outage": 0,
+        "account_access": 2,
+        "hardware": 0,
+        "cancellation": 0,
+        "general": 0
+      },
+      "hardware": {
+        "billing": 0,
+        "outage": 1,
+        "account_access": 0,
+        "hardware": 2,
+        "cancellation": 0,
+        "general": 0
+      },
+      "cancellation": {
+        "billing": 1,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 0,
+        "cancellation": 1,
+        "general": 1
+      },
+      "general": {
+        "billing": 0,
+        "outage": 0,
+        "account_access": 0,
+        "hardware": 1,
+        "cancellation": 0,
+        "general": 2
+      }
+    }
+  },
+  "by_difficulty": {
+    "dev_easy": {
+      "n": 18,
+      "correct": 18,
+      "accuracy": 1.0
+    },
+    "dev_hard": {
+      "n": 12,
+      "correct": 11,
+      "accuracy": 0.917
+    },
+    "heldout_easy": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.667
+    },
+    "heldout_hard": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 0.583
+    }
+  },
+  "predictions": [
+    {
+      "id": "E01",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: refund*, charges, charged, card statement, statement"
+    },
+    {
+      "id": "E02",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: invoice*, tax"
+    },
+    {
+      "id": "E03",
+      "split": "dev",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: receipt, payment*"
+    },
+    {
+      "id": "E04",
+      "split": "dev",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: payment*, money back"
+    },
+    {
+      "id": "E05",
+      "split": "dev",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: statement"
+    },
+    {
+      "id": "E06",
+      "split": "heldout",
+      "hard": false,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: payment*"
+    },
+    {
+      "id": "E07",
+      "split": "heldout",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "billing",
+      "correct": true,
+      "reason": "matched: billed"
+    },
+    {
+      "id": "E08",
+      "split": "heldout",
+      "hard": true,
+      "gold": "billing",
+      "predicted": "account_access",
+      "correct": false,
+      "reason": "matched: locked out, locked"
+    },
+    {
+      "id": "E09",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: is down, 503, for everyone"
+    },
+    {
+      "id": "E10",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: timing out, timeout*, incident"
+    },
+    {
+      "id": "E11",
+      "split": "dev",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: service down, none of us, nothing loads"
+    },
+    {
+      "id": "E12",
+      "split": "dev",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: gateway error, whole office"
+    },
+    {
+      "id": "E13",
+      "split": "dev",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: all users"
+    },
+    {
+      "id": "E14",
+      "split": "heldout",
+      "hard": false,
+      "gold": "outage",
+      "predicted": "general",
+      "correct": false,
+      "reason": "no keyword matched; default category"
+    },
+    {
+      "id": "E15",
+      "split": "heldout",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: 502"
+    },
+    {
+      "id": "E16",
+      "split": "heldout",
+      "hard": true,
+      "gold": "outage",
+      "predicted": "outage",
+      "correct": true,
+      "reason": "matched: server error"
+    },
+    {
+      "id": "E17",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: password, reset email"
+    },
+    {
+      "id": "E18",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: password, locked out, locked, unlock"
+    },
+    {
+      "id": "E19",
+      "split": "dev",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: 2fa, two-factor, authenticator"
+    },
+    {
+      "id": "E20",
+      "split": "dev",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "hardware",
+      "correct": false,
+      "reason": "matched: laptop, device"
+    },
+    {
+      "id": "E21",
+      "split": "dev",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: owner rights, admin settings"
+    },
+    {
+      "id": "E22",
+      "split": "heldout",
+      "hard": false,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: login, sso, single sign on"
+    },
+    {
+      "id": "E23",
+      "split": "heldout",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "account_access",
+      "correct": true,
+      "reason": "matched: verification code"
+    },
+    {
+      "id": "E24",
+      "split": "heldout",
+      "hard": true,
+      "gold": "account_access",
+      "predicted": "billing",
+      "correct": false,
+      "reason": "matched: invoice*, billing"
+    },
+    {
+      "id": "E25",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: card reader, cable, power on, turn on"
+    },
+    {
+      "id": "E26",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: printer"
+    },
+    {
+      "id": "E27",
+      "split": "dev",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: tablet, screen, cracked"
+    },
+    {
+      "id": "E28",
+      "split": "dev",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: scanner, device"
+    },
+    {
+      "id": "E29",
+      "split": "dev",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: battery, handheld"
+    },
+    {
+      "id": "E30",
+      "split": "heldout",
+      "hard": false,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: router"
+    },
+    {
+      "id": "E31",
+      "split": "heldout",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "hardware",
+      "correct": true,
+      "reason": "matched: headset"
+    },
+    {
+      "id": "E32",
+      "split": "heldout",
+      "hard": true,
+      "gold": "hardware",
+      "predicted": "outage",
+      "correct": false,
+      "reason": "matched: is down"
+    },
+    {
+      "id": "E33",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: cancel"
+    },
+    {
+      "id": "E34",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: close our account, close account"
+    },
+    {
+      "id": "E35",
+      "split": "dev",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: not to renew, do not renew"
+    },
+    {
+      "id": "E36",
+      "split": "dev",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: cancel"
+    },
+    {
+      "id": "E37",
+      "split": "dev",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: another provider, switching to"
+    },
+    {
+      "id": "E38",
+      "split": "heldout",
+      "hard": false,
+      "gold": "cancellation",
+      "predicted": "general",
+      "correct": false,
+      "reason": "no keyword matched; default category"
+    },
+    {
+      "id": "E39",
+      "split": "heldout",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "cancellation",
+      "correct": true,
+      "reason": "matched: terminate"
+    },
+    {
+      "id": "E40",
+      "split": "heldout",
+      "hard": true,
+      "gold": "cancellation",
+      "predicted": "billing",
+      "correct": false,
+      "reason": "matched: charged"
+    },
+    {
+      "id": "E41",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "matched: how do i, is there a way"
+    },
+    {
+      "id": "E42",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "matched: feature request, would be great"
+    },
+    {
+      "id": "E43",
+      "split": "dev",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "matched: do you offer"
+    },
+    {
+      "id": "E44",
+      "split": "dev",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "matched: question, not customers yet"
+    },
+    {
+      "id": "E45",
+      "split": "dev",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "matched: question, does your"
+    },
+    {
+      "id": "E46",
+      "split": "heldout",
+      "hard": false,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "no keyword matched; default category"
+    },
+    {
+      "id": "E47",
+      "split": "heldout",
+      "hard": true,
+      "gold": "general",
+      "predicted": "general",
+      "correct": true,
+      "reason": "no keyword matched; default category"
+    },
+    {
+      "id": "E48",
+      "split": "heldout",
+      "hard": true,
+      "gold": "general",
+      "predicted": "hardware",
+      "correct": false,
+      "reason": "matched: card reader"
+    }
+  ]
+}
