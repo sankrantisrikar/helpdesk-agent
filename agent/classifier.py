@@ -199,13 +199,22 @@ class OpenAICompatClassifier(LLMClassifier):
         self._post = post
 
     def _http_post(self, payload: dict) -> dict:
+        import urllib.error
         import urllib.request
 
+        # Some gateways reject the default Python user agent with 403, so send a named one.
         request = urllib.request.Request(
             self.base_url + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.api_key})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            return json.loads(response.read().decode("utf-8"))
+            headers={"Content-Type": "application/json", "Accept": "application/json",
+                     "User-Agent": "helpdesk-agent-mcp/1.0",
+                     "Authorization": "Bearer " + self.api_key})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")[:300]
+            raise RuntimeError(f"provider returned HTTP {error.code} for model "
+                               f"{self.model!r}: {detail}") from None
 
     def _ask(self, system: str, user: str, max_tokens: int) -> str:
         data = self._post({"model": self.model, "max_tokens": max_tokens, "temperature": 0,
