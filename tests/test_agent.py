@@ -4,7 +4,8 @@ from types import SimpleNamespace
 import anyio
 import pytest
 
-from agent.classifier import CATEGORIES, LLMClassifier, OpenAICompatClassifier, RulesClassifier
+from agent.classifier import (CATEGORIES, LLMClassifier, OpenAICompatClassifier, RulesClassifier,
+                              parse_chat_body)
 from agent.run import StepLimitExceeded, ToolCallError, ToolRunner, triage
 from evals.run_eval import HERE, load_tickets, score
 
@@ -120,3 +121,17 @@ def test_compat_adapter_sends_chat_request_and_parses_reply(monkeypatch):
         monkeypatch.delenv(name, raising=False)
     with pytest.raises(RuntimeError):
         OpenAICompatClassifier()
+
+
+def test_parse_chat_body_handles_json_and_event_streams():
+    plain = '{"choices": [{"message": {"content": "hello"}}]}'
+    assert parse_chat_body(plain)["choices"][0]["message"]["content"] == "hello"
+    stream = (
+        'data: {"choices": [{"delta": {"role": "assistant"}}]}\n\n'
+        'data: {"choices": [{"delta": {"content": "{\\"category\\": "}}]}\n\n'
+        'data: {"choices": [{"delta": {"content": "\\"outage\\"}"}}]}\n\n'
+        'data: [DONE]\n'
+    )
+    assert parse_chat_body(stream)["choices"][0]["message"]["content"] == '{"category": "outage"}'
+    with pytest.raises(RuntimeError):
+        parse_chat_body("<html>blocked</html>")

@@ -177,6 +177,35 @@ class LLMClassifier:
             "\n\n[Draft written by the agent. Review before sending.]"
 
 
+def parse_chat_body(body: str) -> dict:
+    """Turn a chat completions response into the usual {"choices": [{"message": ...}]} shape.
+
+    Some gateways answer with a server-sent event stream even when streaming is off.
+    That body is lines of "data: {json}" ending in "data: [DONE]", so join the pieces.
+    """
+    text = body.strip()
+    if text.startswith("{"):
+        return json.loads(text)
+    parts = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("data:"):
+            continue
+        chunk = line[5:].strip()
+        if not chunk or chunk == "[DONE]":
+            continue
+        try:
+            choice = json.loads(chunk)["choices"][0]
+        except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+            continue
+        piece = (choice.get("delta") or choice.get("message") or {}).get("content")
+        if piece:
+            parts.append(piece)
+    if not parts:
+        raise RuntimeError(f"provider reply was not JSON or an event stream: {text[:200]!r}")
+    return {"choices": [{"message": {"content": "".join(parts)}}]}
+
+
 class OpenAICompatClassifier(LLMClassifier):
     """Same prompts and parsing, sent to any OpenAI-compatible chat completions endpoint.
 
@@ -210,7 +239,7 @@ class OpenAICompatClassifier(LLMClassifier):
                      "Authorization": "Bearer " + self.api_key})
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                return json.loads(response.read().decode("utf-8"))
+                return parse_chat_body(response.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", "replace")[:300]
             raise RuntimeError(f"provider returned HTTP {error.code} for model "
@@ -218,6 +247,7 @@ class OpenAICompatClassifier(LLMClassifier):
 
     def _ask(self, system: str, user: str, max_tokens: int) -> str:
         data = self._post({"model": self.model, "max_tokens": max_tokens, "temperature": 0,
+                           "stream": False,
                            "messages": [{"role": "system", "content": system},
                                         {"role": "user", "content": user}]})
         try:
