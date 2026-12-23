@@ -186,4 +186,4 @@ Built by Srikar Sankranti with substantial help from Claude, Anthropic's AI mode
 
 The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the SIL Open Font License ([copy](console/static/fonts/OFL.txt)).
 
-No license has been chosen for the code yet, so default copyright applies.
+The code is under the [MIT License](LICENSE).
