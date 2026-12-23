@@ -38,7 +38,7 @@ These are proposed measures. None has been measured with a real team.
 
 | Metric | How to measure | Status |
 |---|---|---|
-| Classification accuracy on held-out tickets | `evals/run_eval.py` | Measured for the rules baseline: 0.611 (11/18). LLM: not yet run. |
+| Classification accuracy on held-out tickets | `evals/run_eval.py` | Measured. Rules 11/18, GPT-4.1 nano 14/18, Claude Haiku 4.5 17/18. See `benchmarks.md`. |
 | Share of agent proposals approved without change | approved / decided, from `pending_actions` | Not yet run. Needs real reviewers. |
 | Writes applied without a human decision | count from `audit_log` | Must be zero by design. Covered by tests. |
 | Time from ticket arrival to first reply | helpdesk timestamps | Not yet run. Needs a real queue. |
@@ -48,7 +48,7 @@ These are proposed measures. None has been measured with a real team.
 
 - Six categories are enough. Real teams often have more, and they change.
 - One category per ticket. Several eval tickets contain two requests, so this may be wrong.
-- Reviewers will accept a CLI for a pilot. A real team would want this inside their helpdesk UI.
+- Reviewers will accept a separate console or CLI for a pilot. A real team would want this inside their helpdesk UI.
 - Ticket text is in English.
 - Tickets contain no data that must stay out of a third-party model. This needs a check with the team's security owner before the LLM adapter is used on real tickets.
 - The labelling rule used in the eval set (label by the main action the customer needs) matches how the team routes tickets.

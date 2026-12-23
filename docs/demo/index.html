@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="console-mode" content="replay">
+<meta name="description" content="Review console for a support agent whose changes wait for a person to approve them.">
+<title>Helpdesk review</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="brand"><img src="icon.svg" alt="" width="24" height="24">Helpdesk review</p>
+  <nav aria-label="Views">
+    <button type="button" data-view="tickets" aria-current="page">Tickets</button>
+    <button type="button" data-view="evals">Evaluation</button>
+  </nav>
+  <p class="who" id="who"></p>
+  <button type="button" class="button" id="guide-toggle" hidden>Guided demo</button>
+</header>
+<p class="recording" id="recording" hidden></p>
+<section class="guide" id="guide" aria-label="Guided demo" hidden></section>
+<div class="problem" id="problem" role="alert" hidden></div>
+<p class="unseen" id="status" role="status"></p>
+<main id="main" tabindex="-1"><p class="empty">Loading tickets…</p></main>
+<footer>
+  <p>All tickets, names and addresses are synthetic.</p>
+  <p>Companion projects, separate from this one:
+    <a href="https://github.com/sankrantisrikar/policy-rag-access-control">Secure RAG</a> and
+    <a href="https://github.com/sankrantisrikar/tenant-safe-ai-service">Tenant AI</a>.</p>
+</footer>
+<noscript><p class="problem">This console needs JavaScript.</p></noscript>
+</body>
+</html>

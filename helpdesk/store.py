@@ -125,20 +125,34 @@ class Store:
 
     # ---- pending actions (the only write path) ---------------------------
     def create_pending_action(self, ticket_id: str, action: str, payload: dict,
-                              requested_by: str) -> int:
+                              requested_by: str) -> tuple[int, bool]:
+        """Queue one proposal. Returns (action id, created).
+
+        If the same requester already has an identical proposal waiting, that one is
+        returned and created is False. This makes a retry after a lost reply safe.
+        """
         if action not in WRITE_ACTIONS:
             raise StoreError(f"unknown action '{action}'")
+        body = json.dumps(payload, sort_keys=True)
         with self.conn:
+            # Take the write lock before looking, so two identical proposals cannot both miss.
+            self.conn.execute("BEGIN IMMEDIATE")
+            waiting = self.conn.execute(
+                "SELECT id FROM pending_actions WHERE status = 'pending' AND ticket_id = ?"
+                " AND action = ? AND payload = ? AND requested_by = ?",
+                (ticket_id, action, body, requested_by)).fetchone()
+            if waiting:
+                return waiting["id"], False
             cur = self.conn.execute(
                 "INSERT INTO pending_actions (ticket_id, action, payload, requested_by, created_at)"
                 " VALUES (?, ?, ?, ?, ?)",
-                (ticket_id, action, json.dumps(payload), requested_by, now()),
+                (ticket_id, action, body, requested_by, now()),
             )
             action_id = cur.lastrowid
             self._audit(requested_by, "pending_action.created",
                         {"action_id": action_id, "ticket_id": ticket_id, "action": action,
                          "payload": payload})
-        return action_id
+        return action_id, True
 
     def get_action(self, action_id: int) -> dict | None:
         row = self.conn.execute("SELECT * FROM pending_actions WHERE id = ?", (action_id,)).fetchone()
@@ -170,6 +184,8 @@ class Store:
                     raise StoreError(f"no pending action with id {action_id}")
                 raise StoreError(f"action {action_id} was already {existing['status']}")
             action = self.get_action(action_id)
+            if approver.strip().lower() == action["requested_by"].strip().lower():
+                raise StoreError(f"{approver.strip()} cannot decide its own proposal")  # rolls back
             if approve:
                 self._apply(action, approver)
             self._audit(approver, "pending_action.approved" if approve else "pending_action.rejected",

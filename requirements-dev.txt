@@ -1,0 +1,4 @@
+# Only for the browser tests and for recording the demo. The app itself does not need these.
+-r requirements.txt
+playwright==1.66.1
+imageio-ffmpeg==0.8.2

@@ -2,7 +2,7 @@
 
   python -m evals.run_eval                      # rules baseline, all splits
   python -m evals.run_eval --split dev          # use this split when changing the rules
-  python -m evals.run_eval --classifier llm     # needs ANTHROPIC_API_KEY; not yet run by the author
+  python -m evals.run_eval --classifier llm     # needs ANTHROPIC_API_KEY; not yet run against the real API
   python -m evals.run_eval --classifier compat  # any OpenAI-compatible API: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 
 Prints accuracy, per-category precision and recall, and a confusion matrix.

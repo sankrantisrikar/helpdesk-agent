@@ -1,189 +1,189 @@
-# Ticket agent over MCP with approval gates
+# Helpdesk Agent
 
-A support agent that reads tickets, classifies them and drafts replies.
-It can propose changes. It cannot make them. A human approves every write.
+A support agent that can read tickets and suggest changes, but cannot make them. A person approves every write, and everything is logged.
 
-This is a portfolio project. All tickets, names and scenarios are synthetic.
+[![tests](https://github.com/sankrantisrikar/helpdesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sankrantisrikar/helpdesk-agent/actions/workflows/ci.yml)
 
-## The scenario
+![Recording of the guided demo: the agent suggests a category and a reply, tries to approve its own work and is blocked, then a reviewer approves one change and rejects the other](docs/media/demo.gif)
 
-A support team wants help with triage. Nobody wants an agent writing to the
-system of record unsupervised. So the design splits the work in two:
+This is a real 77-second recording of the console running locally. [Watch it as a sharper video](docs/media/demo.mp4), or [click through a recorded run in your browser](https://sankrantisrikar.github.io/helpdesk-agent/demo/). That page replays saved answers; no agent is running behind it.
 
-- The agent reads freely and proposes writes.
-- A person reviews each proposal and approves or rejects it.
-
-The agent has no way to approve its own work. The MCP server does not expose
-an approve tool at all.
-
-## Architecture
-
-```
-  agent/run.py  (MCP client)                    human reviewer
-   |  classifier: rules or LLM                       |
-   |                                                 |
-   | MCP over stdio                                  | python -m helpdesk.approve
-   v                                                 v
-  helpdesk/server.py  (MCP server)             helpdesk/approve.py  (CLI)
-   tools: search_tickets, read_ticket           list / approve / reject / audit
-          add_note, change_category                  |
-   no approve tool                                   |
-   |                                                 |
-   v                                                 |
-  helpdesk/service.py                                |
-   validates input, logs every call,                 |
-   turns writes into pending actions                 |
-   |                                                 |
-   v                                                 v
-  helpdesk/store.py  (the only module that touches storage)
-   SQLite tables: tickets, notes, pending_actions, audit_log
-```
-
-How a write flows:
-
-1. The agent calls `add_note` or `change_category`.
-2. The server validates the input and inserts a row in `pending_actions`. It returns the id. The ticket is unchanged.
-3. A person runs `helpdesk.approve approve <id> --approver <name>`.
-4. The store marks the action approved, applies the write and writes an audit row, all in one transaction.
-
-Rejected actions are never applied. A decided action cannot be decided again.
-
-The agent has a hard limit on tool calls per ticket (default 8). The normal path uses 3 or 4. When the limit is hit the agent raises `StepLimitExceeded` and stops.
-
-## Run it in 5 commands
+To run the real thing:
 
 ```bash
-pip install -r requirements.txt
-python -m helpdesk.seed --reset                       # 12 synthetic tickets into helpdesk.db
-python -m agent.run --all                             # agent triages unclassified tickets over MCP
-python -m helpdesk.approve list                       # see what the agent proposed
-python -m helpdesk.approve approve 1 --approver dana  # apply one proposal
+git clone https://github.com/sankrantisrikar/helpdesk-agent.git
+cd helpdesk-agent
+make demo
 ```
 
-Other useful commands:
+That needs `make` and a recent Python 3 (tested on 3.13), and it installs the packages into a local `.venv`. No API key, no account, no build step. It opens the console with throwaway synthetic tickets. Choose **Guided demo** at the top.
 
-```bash
-python -m helpdesk.approve reject 2 --approver dana --reason "wrong tone"
-python -m helpdesk.approve audit        # who did what, and when
-python -m pytest -q                     # tests
-python -m evals.run_eval                # eval of the rules baseline
+![The console after the agent tried to approve its own suggestion. The page says: Blocked. The ticket did not change.](docs/media/console.png)
+
+## The problem
+
+A support team wants help sorting tickets. Nobody wants an agent editing the system of record unsupervised, and ticket text can contain instructions aimed at the model. Telling the agent to ask first is only a sentence in a prompt.
+
+So the limit is in what the agent is given:
+
+- The MCP server offers four tools. Two read. Two **propose** a change and return "pending approval".
+- There is no approve tool. An agent that tries to call one is refused, and the attempt is logged.
+- A reviewer decides in the console or the command line. The decision, the change and the log entry are saved together or not at all.
+
+This is a portfolio project. All tickets, names and scenarios are synthetic, and no real team has used it.
+
+## How it works
+
+```mermaid
+flowchart LR
+    agent["Agent<br/>rules or LLM"] -- "MCP over stdio" --> server["MCP server<br/>search, read,<br/>propose note, propose category"]
+    server --> pending[("Waiting proposals")]
+    reviewer["Reviewer"] -- "personal key" --> console["Review console"]
+    reviewer --> cli["Approval CLI"]
+    console --> gate{"Decide"}
+    cli --> gate
+    pending --> gate
+    gate -- "approve" --> tickets[("Tickets and notes")]
+    gate -- "reject" --> nothing["Ticket unchanged"]
+    server -. "every call" .-> audit[("Audit log")]
+    gate -. "every decision" .-> audit
 ```
 
-Set `HELPDESK_DB` to change the database path.
+There is no path from the agent to the tickets that does not go through a person.
 
 ## Results
 
-The eval set is 48 hand-written synthetic tickets in `evals/tickets.jsonl`.
-There are 8 per category. 30 are in the dev split and 18 are held out.
-Half of the tickets (24) are marked hard: they contain misleading keywords or two requests at once.
+### Is the suggested category right?
 
-Measured with `python -m evals.run_eval` in the build environment (Python 3.13):
+48 synthetic tickets in six categories. The rules were written while looking at the 30 development tickets, so the 18 held-out tickets are the fairer test.
 
-| Classifier | Dev accuracy (30) | Held-out accuracy (18) | Overall (48) |
+| Classifier | Development | Held-out | Held-out 95% interval |
 |---|---|---|---|
-| Rules baseline | 0.967 (29/30) | 0.611 (11/18) | 0.833 (40/48) |
-| Claude Haiku 4.5 (`--classifier compat`) | 1.000 (30/30) | 0.944 (17/18) | 0.979 (47/48) |
-| GPT-4.1 nano (`--classifier compat`) | 0.933 (28/30) | 0.778 (14/18) | 0.875 (42/48) |
-| Anthropic SDK adapter (`--classifier llm`) | not yet run | not yet run | not yet run |
+| Keyword rules (baseline) | 29/30 | **11/18** | 39% to 80% |
+| GPT-4.1 nano | 28/30 | **14/18** | 55% to 91% |
+| Claude Haiku 4.5 | 30/30 | **17/18** | 74% to 99% |
 
-Rules baseline by difficulty:
+- The rules look excellent on tickets they were tuned on and much worse on new ones. That gap is the main finding.
+- Haiku fixed six held-out tickets the rules missed and broke none (exact paired test, p = 0.031). GPT-4.1 nano fixed five and broke two (p = 0.453), so it is not clearly better than the rules here.
+- This is a small set by one author, and each model ran once, on 2026-12-18. Treat it as a direction, not a precise score.
+- The rules result is rerun in CI. The model results are saved files from those runs and were not repeated.
 
-| Split | Easy | Hard |
-|---|---|---|
-| Dev | 1.000 (18/18) | 0.917 (11/12) |
-| Held-out | 0.667 (4/6) | 0.583 (7/12) |
+### What does the gate cost?
 
-Rules baseline per category, held-out split (3 tickets each):
+On an Apple M4, a direct write takes 0.19 ms and proposing plus approving takes 0.73 ms (medians of 500). The real cost is the reviewer's time, which has not been measured.
 
-| Category | Precision | Recall |
-|---|---|---|
-| billing | 0.500 | 0.667 |
-| outage | 0.667 | 0.667 |
-| account_access | 0.667 | 0.667 |
-| hardware | 0.667 | 0.667 |
-| cancellation | 1.000 | 0.333 |
-| general | 0.500 | 0.667 |
+Per-ticket misses, methods and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 
-The full output, with confusion matrices and every prediction, is in `evals/results/rules.json`.
+## What was tested
 
-How to read these numbers:
+89 automated tests, including these attempts to get around the gate:
 
-- The gap between dev (0.967) and held-out (0.611) is the main finding. The keyword rules were written with the dev tickets in view, so the dev score is inflated. The held-out score is the better estimate.
-- The rules were frozen before the first held-out run and were not changed after it.
-- The held-out split is not fully blind. The same author wrote the tickets and the rules. Treat 0.611 as optimistic.
-- 18 held-out tickets is a small sample. One ticket moves accuracy by about 5.6 points.
-- The Claude Haiku 4.5 row is one run on 2026-12-18 through a university OpenAI-compatible gateway, with temperature 0. It got 17 of 18 held-out tickets against 11 of 18 for the rules. Its one miss was a hard billing ticket labelled account_access. The rules make the same kind of mistake on that category pair.
-- The model fixed the rules' weakest category. Held-out cancellation recall went from 1 of 3 to 3 of 3.
-- GPT-4.1 nano, run the same day through the same gateway, got 14 of 18 held-out tickets. It beat the rules but trailed Claude Haiku 4.5. Its weak spot was the general category, where it found 1 of 3 held-out tickets and pushed the others into specific categories.
-- Both models and the rules missed the same held-out billing ticket, labelling it account_access. That ticket may be ambiguous as written and is worth a second look.
-- These are single runs on a small set. They show the direction and the ordering, not precise accuracy.
-- The eval measures classification only. Draft reply quality is not measured.
+| Attempt | Result |
+|---|---|
+| The agent calls `approve_action` and similar names | Refused and logged |
+| Eight reviewers approve the same change at once | Applied once |
+| A reply is lost and the agent retries | One proposal, not two |
+| A requester approves its own proposal | Refused |
+| Someone uses the console without a valid key | Refused, and attempts to change something are logged |
+| A request claims to be another reviewer | Ignored: the name comes from the key |
+| The write fails halfway | Everything rolls back |
+| A ticket contains HTML and script | Shown as plain text |
 
-To run the LLM version with your own key:
+## Design trade-offs
+
+- **Approval is slow on purpose.** Every write waits for a person. Approving low-risk changes automatically would need evidence that the classifier is safe, and 18 tickets is not enough.
+- **The console is a separate process.** An approve route on the agent's own server would be one mistake away from the agent.
+- **Plain HTML and JavaScript, no framework.** It is one screen, and the server libraries already come with the MCP package.
+- **SQLite.** One file makes the demo easy to run. All storage is in one module, so it can be replaced.
+
+The options I rejected are in [docs/decisions.md](docs/decisions.md).
+
+## Limitations
+
+- **Anything that can read the database file can bypass the gate.** The gate is at the MCP boundary. In production the agent should not have database credentials.
+- **The CLI trusts the name you type.** The console ties names to keys, but the keys only last until it restarts. Neither is a real login.
+- **Old proposals are not detected.** If a ticket changes after a proposal, approval still applies the proposal as written.
+- **No undo, and no editing a draft before approving it.**
+- **Draft replies have not been evaluated.** The rules version uses fixed templates.
+- **The Anthropic SDK adapter (`--classifier llm`) has never run against the real API.** It is tested with a fake client. The model results used the OpenAI-compatible adapter.
+- **Search is keyword matching** over the whole table.
+- **Local only.** The console listens on this computer and uses plain HTTP.
+
+## Use it
 
 ```bash
-export ANTHROPIC_API_KEY=...
-export MODEL=claude-haiku-5-5     # optional; this is the default
-python -m evals.run_eval --classifier llm    # writes evals/results/llm.json
+make test      # all tests; browser tests are skipped if no browser is found
+make eval      # rerun the rules evaluation and compare it with the saved runs
+make bench     # time the gate on your machine
 ```
 
-## Tests
+Step by step, without the demo:
 
-`python -m pytest -q` runs 26 tests. They cover:
-
-- A write does not change the ticket until approved.
-- A rejected action is never applied, and cannot be approved later.
-- Reads create no pending actions.
-- The step limit raises a clear error and the extra call is never sent.
-- Invalid input is rejected: unknown ticket, invalid category, oversized note, empty note, bad search.
-- Every tool call, pending action and decision appears in the audit log with actor and timestamp.
-- Two integration tests spawn the MCP server over stdio and call tools through a real client session.
-
-## Known limitations
-
-- **The Anthropic SDK adapter (`llm`) is untested against the real API.** Its parsing and fallback logic is tested with a fake client only. The `compat` adapter is the one that has been run for real.
-- **Draft replies from the model have not been evaluated.** Only classification was measured.
-- **The Docker image is built in CI but not run there.** GitHub Actions runs the tests and builds the image on every push.
-- **The approver name is self-declared.** The CLI records whatever `--approver` says. There is no login.
-- **The gate is at the MCP boundary, not at the database.** Anyone with file access to the SQLite database can bypass it. In production the agent process should not have database credentials at all.
-- **`agent.run --all` reads the database directly** to build its list of unclassified tickets. All ticket reads and writes after that go through MCP. A `list_unclassified` tool would remove this shortcut.
-- **Type errors are not audited.** If a client sends the wrong type (for example a string for `limit`), the MCP library rejects the call before the service sees it. The call fails, but no audit row is written.
-- **Search is keyword matching.** It counts query terms in subject and body. It scans the whole table.
-- **No undo.** An approved write cannot be reverted with a command.
-- **No edit before approve.** A reviewer can only approve or reject a draft as written.
-- **Stale proposals are not detected.** If a ticket changes after a proposal is queued, approval still applies the old proposal.
-- **Draft replies from the rules baseline are fixed templates.**
-- **Single process SQLite.** Fine for a demo. Not for concurrent reviewers at scale.
-
-## What to build next
-
-1. Review the one billing ticket that every classifier gets wrong, and decide whether the label or the ticket should change.
-2. Write a larger held-out set by a second author, so the split is blind.
-3. Add an eval for draft replies (a rubric scored by a person, then by a model).
-4. Add real reviewer identity (SSO or signed tokens) to the approval step.
-5. Let reviewers edit a draft before approving it.
-6. Detect stale proposals by storing the ticket `updated_at` with each pending action.
-7. Write a second store adapter (Postgres or Jira) behind the same `Store` interface.
-
-## Layout
-
-```
-helpdesk/   store.py (storage), service.py (rules for tools), server.py (MCP), approve.py (CLI), seed.py
-agent/      run.py (MCP client and triage loop), classifier.py (rules and LLM behind one interface)
-evals/      tickets.jsonl, run_eval.py, results/
-tests/      pytest suite
-docs/       discovery.md, decisions.md, runbook.md
+```bash
+python -m pip install -r requirements.txt
+python -m helpdesk.seed --reset             # deletes ./helpdesk.db and loads 12 synthetic tickets
+python -m agent.run --all                   # the agent looks at every unclassified ticket
+python -m console --reviewer dana           # review in the browser
+python -m helpdesk.approve list             # or on the command line
+python -m helpdesk.approve approve 1 --approver dana
+python -m helpdesk.approve audit
 ```
 
-## Running the LLM version with another provider
+<details>
+<summary>Use a language model instead of the rules</summary>
 
-The `compat` classifier sends the same prompts to any OpenAI-compatible chat completions API.
-It has been run once for real, against Claude Haiku 4.5 through a university gateway (results above).
-That run needed two fixes found along the way: a named user agent, because the gateway rejected Python's default with 403, and support for event-stream replies.
+Any OpenAI-compatible API:
 
-```
+```bash
 export LLM_API_KEY=your_key
 export LLM_BASE_URL=https://your-provider.example/v1
 export LLM_MODEL=your-model-name
-python -m evals.run_eval --classifier compat
+python -m evals.run_eval --classifier compat --out evals/results/my_run.json
+python -m agent.run T-1001 --classifier compat
 ```
+
+Without `--out`, the evaluation overwrites the saved Haiku result.
+
+The Anthropic SDK (not yet run against the real API):
+
+```bash
+export ANTHROPIC_API_KEY=your_key
+python -m evals.run_eval --classifier llm
+```
+
+</details>
+
+<details>
+<summary>Play the recorded demo without Python packages</summary>
+
+`docs/demo/` holds the same page with the server's recorded answers from the run in the video. Nothing is live there, and the page says so.
+
+```bash
+python3 -m http.server --directory docs/demo 8018    # then open http://localhost:8018
+```
+
+</details>
+
+## Where things are
+
+```
+helpdesk/   storage, tool rules, MCP server, approval CLI, seed tickets
+agent/      the MCP client and the classifiers
+console/    the review console
+evals/      48 tickets, evaluation, comparison, gate benchmark, saved results
+tests/      unit, integration, adversarial and browser tests
+scripts/    records the video, screenshot and static demo
+docs/       decisions, benchmarks, runbook, discovery notes, interview notes
+```
+
+Companion projects, separate from this one: [Secure RAG](https://github.com/sankrantisrikar/policy-rag-access-control) and [Tenant AI](https://github.com/sankrantisrikar/tenant-safe-ai-service). They are not integrated here.
+
+## Credits and license
+
+This repository was called `helpdesk-agent-mcp` until December 2026. Old links redirect here.
+
+Built by Srikar Sankranti with substantial help from Claude, Anthropic's AI model, which wrote much of the code, tests and documentation. The commit history shows which commits.
+
+The typeface is [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), under the SIL Open Font License ([copy](console/static/fonts/OFL.txt)).
+
+No license has been chosen for the code yet, so default copyright applies.

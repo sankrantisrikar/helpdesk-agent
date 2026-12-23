@@ -1,8 +1,9 @@
-# Not executed by the author: written in an environment without GitHub Actions.
 name: tests
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -11,13 +12,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+          cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python -m evals.run_eval --classifier rules
+      - name: The saved rules result must be reproducible
+        run: git diff --exit-code evals/results/rules.json
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: playwright install --with-deps chromium
+      - run: python -m pytest -q tests/test_browser.py
 
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the Docker image
-        run: docker build -t helpdesk-agent-mcp .
+      - run: docker build -t helpdesk-agent .
+      - name: Run the tests inside the image
+        run: docker run --rm helpdesk-agent

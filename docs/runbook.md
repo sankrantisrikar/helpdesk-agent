@@ -1,6 +1,6 @@
 # Runbook
 
-Scope: the prototype as built. Local runs were verified. The Docker and CI paths were written but not executed, and are marked unverified below.
+Scope: the prototype as built.
 
 ## Deploy
 
@@ -12,7 +12,10 @@ export HELPDESK_DB=/path/to/helpdesk.db     # optional; default is ./helpdesk.db
 python -m helpdesk.seed                     # creates tables, loads 12 synthetic tickets if missing
 python -m agent.run --all                   # spawns the MCP server over stdio and triages
 python -m helpdesk.approve list
+python -m console --reviewer dana           # or review in the browser; same database
 ```
+
+The console listens on 127.0.0.1:8017 only. It prints one sign-in link per `--reviewer`. Keys last until it stops. Use `--port` to change the port and `--demo` for throwaway data.
 
 The MCP server is not a long-running service here. The agent starts it as a subprocess (`python -m helpdesk.server`) and stops it when done. Another MCP client can start it the same way.
 
@@ -20,12 +23,12 @@ Environment variables:
 
 | Variable | Used by | Default |
 |---|---|---|
-| `HELPDESK_DB` | server, seed, approve CLI | `helpdesk.db` |
+| `HELPDESK_DB` | server, seed, approve CLI, console | `helpdesk.db` |
 | `HELPDESK_ACTOR` | server; the actor name written to the audit log | `agent` |
 | `ANTHROPIC_API_KEY` | LLM classifier only | none |
 | `MODEL` | LLM classifier only | `claude-haiku-5-5` |
 
-### Docker (unverified)
+### Docker
 
 ```bash
 docker build -t ticket-agent .
@@ -35,11 +38,11 @@ docker run --rm -v helpdesk-data:/data ticket-agent python -m agent.run --all
 docker run --rm -it -v helpdesk-data:/data ticket-agent python -m helpdesk.approve list
 ```
 
-The database lives on the `/data` volume. Without the volume, data is lost when the container exits.
+The database lives on the `/data` volume. Without the volume, data is lost when the container exits. The console is not meant to run in the container: it listens on localhost only.
 
-### CI (unverified)
+### CI
 
-`.github/workflows/ci.yml` installs the requirements, runs pytest and runs the rules eval on every push and pull request.
+`.github/workflows/ci.yml` runs on every push and pull request. It runs the tests, reruns the rules eval and fails if the saved result changes, runs the browser tests, and builds the Docker image and runs the tests inside it.
 
 ## Health checks
 
@@ -59,6 +62,9 @@ python -m helpdesk.approve audit         # last 50 audit rows
 | `error: step limit of N tool calls reached` | The agent tried more calls than its budget | This is the guard working. Check the audit log for what it called. Raise `--max-steps` only if the extra calls are expected. |
 | `error: action N was already approved` or `already rejected` | Two reviewers decided the same action, or a repeat command | No action needed. The first decision stands. |
 | `error: no pending action with id N` | Wrong id or wrong database | Run `approve list --status all`. |
+| `error: X cannot decide its own proposal` | The approver name matches the name that made the proposal | A different person must decide. |
+| `add_note gave no reply within 30 seconds` | The MCP server is stuck or slow | Run the agent again. An identical waiting proposal is reused, not queued twice. |
+| Console says "That key was not accepted" | The console restarted, so the old key is gone | Open the new link from its terminal. |
 | `sqlite3.OperationalError: database is locked` | Another process holds a write lock for more than 10 seconds | Find the other process. Retry. Do not delete lock or journal files while a process is running. |
 | `sqlite3.ProgrammingError: SQLite objects created in a thread...` | A server tool was written as a sync function | Tools in `helpdesk/server.py` must be `async def`. Sync tools run in worker threads. |
 | `ANTHROPIC_API_KEY is not set` | LLM classifier chosen without a key | Set the key, or use `--classifier rules`. |
@@ -108,6 +114,8 @@ Each row has a timestamp (UTC), an actor, an event and a JSON detail.
 | `tool_call.<tool>` | The agent called a tool. `outcome` shows ok or the validation error. |
 | `pending_action.created` | A write was queued. Includes the full payload. |
 | `pending_action.approved` / `pending_action.rejected` | A person decided. The actor is the approver name. |
+| `tool_call.refused` | The agent called a tool that does not exist, or sent the wrong argument types. |
+| `console.unauthorized` | Someone tried to change something in the console without a valid key. |
 | `seed.loaded` | The seed script added tickets. |
 
 Note text is stored in the `pending_action.created` row. The `tool_call.add_note` row stores only its length.

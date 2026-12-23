@@ -22,6 +22,13 @@ class HelpdeskService:
     def _log(self, tool: str, args: dict, outcome: str) -> None:
         self.store.audit(self.actor, f"tool_call.{tool}", {"args": args, "outcome": outcome})
 
+    def log_refused(self, tool: str, args: dict, why: str) -> None:
+        """Record a call that never reached a tool. Names and argument keys only, both cut short,
+        because everything here is chosen by the caller."""
+        self.store.audit(self.actor, "tool_call.refused",
+                         {"tool": str(tool)[:80], "arg_names": [str(k)[:40] for k in list(args)[:10]],
+                          "outcome": f"error: {why}"})
+
     def _fail(self, tool: str, args: dict, message: str):
         self._log(tool, args, f"error: {message}")
         raise ToolInputError(message)
@@ -73,7 +80,9 @@ class HelpdeskService:
         return self._queue("change_category", args, ticket_id, {"category": category})
 
     def _queue(self, tool: str, args: dict, ticket_id: str, payload: dict) -> dict:
-        action_id = self.store.create_pending_action(ticket_id, tool, payload, self.actor)
-        self._log(tool, args, f"ok: pending action {action_id}")
+        action_id, created = self.store.create_pending_action(ticket_id, tool, payload, self.actor)
+        self._log(tool, args, f"ok: pending action {action_id}" if created
+                  else f"ok: duplicate of pending action {action_id}")
         return {"status": "pending_approval", "pending_action_id": action_id,
+                "duplicate": not created,
                 "message": "Not applied. A human must approve this action."}
