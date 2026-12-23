@@ -121,6 +121,6 @@ Starlette and Uvicorn are already installed by the `mcp` package, so the console
 
 ## Known gaps
 
-- The console and the agent share one SQLite file and one user account. A process that can read that file can bypass everything here. Separate accounts or a real database with separate credentials would fix it.
+- The console and the agent share one SQLite file and one user account. A process that can write to that file can bypass everything here. Separate accounts or a real database with separate credentials would fix it.
 - An agent that could read the reviewer's terminal or browser could read the key.
 - There is no key expiry other than restarting the console, and no rate limit.

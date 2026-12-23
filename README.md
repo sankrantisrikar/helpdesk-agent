@@ -100,7 +100,7 @@ The options I rejected are in [docs/decisions.md](docs/decisions.md).
 
 ## Limitations
 
-- **Anything that can read the database file can bypass the gate.** The gate is at the MCP boundary. In production the agent should not have database credentials.
+- **Anything that can write to the database file can bypass the gate.** The gate is at the MCP boundary. In production the agent should not have database credentials.
 - **The CLI trusts the name you type.** The console ties names to keys, but the keys only last until it restarts. Neither is a real login.
 - **Old proposals are not detected.** If a ticket changes after a proposal, approval still applies the proposal as written.
 - **No undo, and no editing a draft before approving it.**

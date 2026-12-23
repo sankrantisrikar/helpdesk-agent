@@ -28,7 +28,7 @@ Ticket text can carry instructions aimed at the model. A rule in a prompt can be
 You cannot know from the client. So the retry has to be safe: an identical waiting proposal is returned instead of queued again.
 
 **What would break this today?**
-Anything that can read the SQLite file. The gate is at the MCP boundary. In production the agent would run without database credentials.
+Anything that can write to the SQLite file. The gate is at the MCP boundary. In production the agent would run without database credentials.
 
 **Is Claude Haiku 4.5 better than the rules?**
 Probably, on this data. It fixed six held-out tickets and broke none. But that is 18 tickets, one run and one author.
