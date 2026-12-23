@@ -21,6 +21,7 @@ from .classifier import Classifier, get_classifier
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MAX_STEPS = 8
+DEFAULT_TOOL_TIMEOUT = 30.0  # seconds
 
 
 class StepLimitExceeded(RuntimeError):
@@ -31,18 +32,31 @@ class ToolCallError(RuntimeError):
     """The server rejected a tool call (bad input, unknown ticket and so on)."""
 
 
-class ToolRunner:
-    """Wraps an MCP session. Counts every tool call and enforces a hard limit."""
+class ToolTimeout(RuntimeError):
+    """A tool call got no reply in time. The server may still have done the work."""
 
-    def __init__(self, session, max_steps: int = DEFAULT_MAX_STEPS):
-        self.session, self.max_steps, self.steps = session, max_steps, 0
+
+AGENT_ERRORS = (StepLimitExceeded, ToolCallError, ToolTimeout)
+
+
+class ToolRunner:
+    """Wraps an MCP session. Enforces a tool call limit and a timeout on each call."""
+
+    def __init__(self, session, max_steps: int = DEFAULT_MAX_STEPS,
+                 timeout: float = DEFAULT_TOOL_TIMEOUT):
+        self.session, self.max_steps, self.timeout, self.steps = session, max_steps, timeout, 0
 
     async def call(self, name: str, arguments: dict) -> dict:
         if self.steps >= self.max_steps:
             raise StepLimitExceeded(
                 f"step limit of {self.max_steps} tool calls reached; refused to call '{name}'")
         self.steps += 1
-        result = await self.session.call_tool(name, arguments)
+        try:
+            with anyio.fail_after(self.timeout):
+                result = await self.session.call_tool(name, arguments)
+        except TimeoutError:
+            raise ToolTimeout(f"{name} gave no reply within {self.timeout:g} seconds; "
+                              "a proposal may already be queued, and retrying is safe") from None
         text = "".join(getattr(c, "text", "") for c in result.content)
         if result.is_error:
             raise ToolCallError(f"{name} failed: {text}")
@@ -99,7 +113,7 @@ async def run(ticket_ids: list[str], classifier_name: str, max_steps: int,
         try:
             for ticket_id in ticket_ids:  # the step budget is per ticket
                 summaries.append(await triage(session, ticket_id, classifier, max_steps))
-        except (StepLimitExceeded, ToolCallError) as exc:
+        except AGENT_ERRORS as exc:
             error = exc  # re-raised below, outside the task groups, so callers see it unwrapped
     if error:
         raise error
@@ -110,7 +124,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Triage tickets through the helpdesk MCP server.")
     parser.add_argument("ticket_ids", nargs="*")
     parser.add_argument("--all", action="store_true", help="triage every unclassified ticket")
-    parser.add_argument("--classifier", choices=["rules", "llm"], default="rules")
+    parser.add_argument("--classifier", choices=["rules", "llm", "compat"], default="rules")
     parser.add_argument("--max-steps", type=int, default=DEFAULT_MAX_STEPS)
     parser.add_argument("--db", help="database path (default: HELPDESK_DB or helpdesk.db)")
     args = parser.parse_args()
@@ -124,7 +138,7 @@ def main() -> int:
         parser.error("give at least one ticket id, or --all")
     try:
         summaries = anyio.run(run, ids, args.classifier, args.max_steps, args.db)
-    except (StepLimitExceeded, ToolCallError) as exc:
+    except AGENT_ERRORS as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(summaries, indent=2))
