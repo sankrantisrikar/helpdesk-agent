@@ -176,7 +176,7 @@ scripts/    records the video, screenshot and static demo
 docs/       decisions, benchmarks, runbook, discovery notes, interview notes
 ```
 
-Companion projects, separate from this one: [Secure RAG](https://github.com/sankrantisrikar/policy-rag-access-control) and [Tenant AI](https://github.com/sankrantisrikar/tenant-safe-ai-service). They are not integrated here.
+Companion projects, separate from this one: [Secure RAG](https://github.com/sankrantisrikar/secure-rag) and [Tenant AI](https://github.com/sankrantisrikar/tenant-ai). They are not integrated here.
 
 ## Credits and license
 
