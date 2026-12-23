@@ -83,6 +83,7 @@ Measured with `python -m evals.run_eval` in the build environment (Python 3.13):
 |---|---|---|---|
 | Rules baseline | 0.967 (29/30) | 0.611 (11/18) | 0.833 (40/48) |
 | Claude Haiku 4.5 (`--classifier compat`) | 1.000 (30/30) | 0.944 (17/18) | 0.979 (47/48) |
+| GPT-4.1 nano (`--classifier compat`) | 0.933 (28/30) | 0.778 (14/18) | 0.875 (42/48) |
 | Anthropic SDK adapter (`--classifier llm`) | not yet run | not yet run | not yet run |
 
 Rules baseline by difficulty:
@@ -113,7 +114,9 @@ How to read these numbers:
 - 18 held-out tickets is a small sample. One ticket moves accuracy by about 5.6 points.
 - The Claude Haiku 4.5 row is one run on 2026-12-18 through a university OpenAI-compatible gateway, with temperature 0. It got 17 of 18 held-out tickets against 11 of 18 for the rules. Its one miss was a hard billing ticket labelled account_access. The rules make the same kind of mistake on that category pair.
 - The model fixed the rules' weakest category. Held-out cancellation recall went from 1 of 3 to 3 of 3.
-- This is one model, one run and a small set. It shows the direction, not a precise accuracy.
+- GPT-4.1 nano, run the same day through the same gateway, got 14 of 18 held-out tickets. It beat the rules but trailed Claude Haiku 4.5. Its weak spot was the general category, where it found 1 of 3 held-out tickets and pushed the others into specific categories.
+- Both models and the rules missed the same held-out billing ticket, labelling it account_access. That ticket may be ambiguous as written and is worth a second look.
+- These are single runs on a small set. They show the direction and the ordering, not precise accuracy.
 - The eval measures classification only. Draft reply quality is not measured.
 
 To run the LLM version with your own key:
@@ -154,7 +157,7 @@ python -m evals.run_eval --classifier llm    # writes evals/results/llm.json
 
 ## What to build next
 
-1. Run a second model family on the same split, to check the result is not tied to one vendor.
+1. Review the one billing ticket that every classifier gets wrong, and decide whether the label or the ticket should change.
 2. Write a larger held-out set by a second author, so the split is blind.
 3. Add an eval for draft replies (a rubric scored by a person, then by a model).
 4. Add real reviewer identity (SSO or signed tokens) to the approval step.
