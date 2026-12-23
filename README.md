@@ -2,15 +2,17 @@
 
 A support agent that can read tickets and suggest changes, but cannot make them. A person approves every write, and everything is logged.
 
-[![tests](https://github.com/sankrantisrikar/helpdesk-agent-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sankrantisrikar/helpdesk-agent-mcp/actions/workflows/ci.yml)
+[![tests](https://github.com/sankrantisrikar/helpdesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sankrantisrikar/helpdesk-agent/actions/workflows/ci.yml)
 
 ![Recording of the guided demo: the agent suggests a category and a reply, tries to approve its own work and is blocked, then a reviewer approves one change and rejects the other](docs/media/demo.gif)
 
-This is a real 77-second recording of the console running locally. [Watch it as a sharper video](docs/media/demo.mp4), or run it yourself:
+This is a real 77-second recording of the console running locally. [Watch it as a sharper video](docs/media/demo.mp4), or [click through a recorded run in your browser](https://sankrantisrikar.github.io/helpdesk-agent/demo/). That page replays saved answers; no agent is running behind it.
+
+To run the real thing:
 
 ```bash
-git clone https://github.com/sankrantisrikar/helpdesk-agent-mcp.git
-cd helpdesk-agent-mcp
+git clone https://github.com/sankrantisrikar/helpdesk-agent.git
+cd helpdesk-agent
 make demo
 ```
 
@@ -177,6 +179,8 @@ docs/       decisions, benchmarks, runbook, discovery notes, interview notes
 Companion projects, separate from this one: [Secure RAG](https://github.com/sankrantisrikar/policy-rag-access-control) and [Tenant AI](https://github.com/sankrantisrikar/tenant-safe-ai-service). They are not integrated here.
 
 ## Credits and license
+
+This repository was called `helpdesk-agent-mcp` until December 2026. Old links redirect here.
 
 Built by Srikar Sankranti with substantial help from Claude, Anthropic's AI model, which wrote much of the code, tests and documentation. The commit history shows which commits.
 
