@@ -1,0 +1,1514 @@
+{
+ "recorded_at": "2026-12-23T16:50:19+00:00",
+ "commit": "50a44ba",
+ "start": {
+  "reviewer": "dana",
+  "demo": true,
+  "classifier": "rules",
+  "tickets": [
+   {
+    "id": "T-1001",
+    "subject": "Charged twice for the annual plan",
+    "body": "I see two identical charges on my card for the annual plan. Please refund one of them.",
+    "requester": "user01@example.test",
+    "category": "unclassified",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1002",
+    "subject": "Refund for duplicate charge",
+    "body": "Last month I was charged twice. The refund has still not arrived.",
+    "requester": "user02@example.test",
+    "category": "billing",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1003",
+    "subject": "App is down for our whole team",
+    "body": "Since 8 am nobody on our team can open the app. We all get a 503 error.",
+    "requester": "user03@example.test",
+    "category": "unclassified",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1004",
+    "subject": "Password reset email not arriving",
+    "body": "I forgot my password. The reset email never shows up, even in spam.",
+    "requester": "user04@example.test",
+    "category": "general",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1005",
+    "subject": "Label printer jams constantly",
+    "body": "The label printer you supplied jams after a few labels. A new roll did not help.",
+    "requester": "user05@example.test",
+    "category": "unclassified",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1006",
+    "subject": "Please cancel my subscription",
+    "body": "I would like to cancel my subscription at the end of this month.",
+    "requester": "user06@example.test",
+    "category": "unclassified",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1007",
+    "subject": "How do I export reports?",
+    "body": "Is there a way to export weekly reports to CSV?",
+    "requester": "user07@example.test",
+    "category": "general",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1008",
+    "subject": "Locked out after password attempts",
+    "body": "My account is locked after three wrong password attempts. Please unlock it.",
+    "requester": "user08@example.test",
+    "category": "account_access",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1009",
+    "subject": "Invoice has the wrong company name",
+    "body": "The invoice for this quarter shows our old company name. Please reissue it.",
+    "requester": "user09@example.test",
+    "category": "unclassified",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1010",
+    "subject": "503 errors on the dashboard",
+    "body": "The dashboard shows a 503 error for all users in our office.",
+    "requester": "user10@example.test",
+    "category": "outage",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1011",
+    "subject": "Card reader will not power on",
+    "body": "The card reader is dead. A different cable and outlet made no difference.",
+    "requester": "user11@example.test",
+    "category": "hardware",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   },
+   {
+    "id": "T-1012",
+    "subject": "Close our account",
+    "body": "We are winding down. Please close our account at the end of the quarter.",
+    "requester": "user12@example.test",
+    "category": "billing",
+    "status": "open",
+    "created_at": "2026-12-23T16:48:57+00:00",
+    "updated_at": "2026-12-23T16:48:57+00:00",
+    "notes": []
+   }
+  ],
+  "actions": [],
+  "audit": [
+   {
+    "id": 1,
+    "ts": "2026-12-23T16:48:57+00:00",
+    "actor": "seed-script",
+    "event": "seed.loaded",
+    "detail": {
+     "tickets": 12
+    }
+   }
+  ]
+ },
+ "evals": {
+  "runs": [
+   {
+    "file": "rules.json",
+    "name": "Keyword rules (baseline)",
+    "dev": {
+     "n": 30,
+     "correct": 29,
+     "accuracy": 0.967,
+     "low": 0.833,
+     "high": 0.994
+    },
+    "heldout": {
+     "n": 18,
+     "correct": 11,
+     "accuracy": 0.611,
+     "low": 0.386,
+     "high": 0.797
+    },
+    "vs_rules": null
+   },
+   {
+    "file": "compat_gpt41nano.json",
+    "name": "GPT-4.1 nano",
+    "dev": {
+     "n": 30,
+     "correct": 28,
+     "accuracy": 0.933,
+     "low": 0.787,
+     "high": 0.982
+    },
+    "heldout": {
+     "n": 18,
+     "correct": 14,
+     "accuracy": 0.778,
+     "low": 0.548,
+     "high": 0.91
+    },
+    "vs_rules": {
+     "fixed": 5,
+     "broke": 2,
+     "p": 0.453
+    }
+   },
+   {
+    "file": "compat.json",
+    "name": "Claude Haiku 4.5",
+    "dev": {
+     "n": 30,
+     "correct": 30,
+     "accuracy": 1.0,
+     "low": 0.886,
+     "high": 1.0
+    },
+    "heldout": {
+     "n": 18,
+     "correct": 17,
+     "accuracy": 0.944,
+     "low": 0.742,
+     "high": 0.99
+    },
+    "vs_rules": {
+     "fixed": 6,
+     "broke": 0,
+     "p": 0.031
+    }
+   }
+  ],
+  "heldout_misses": [
+   {
+    "id": "E08",
+    "subject": "Locked out, payment failed?",
+    "gold": "billing",
+    "predicted": {
+     "rules.json": "account_access",
+     "compat_gpt41nano.json": "account_access",
+     "compat.json": "account_access"
+    }
+   },
+   {
+    "id": "E14",
+    "subject": "Email notifications stopped",
+    "gold": "outage",
+    "predicted": {
+     "rules.json": "general",
+     "compat_gpt41nano.json": "outage",
+     "compat.json": "outage"
+    }
+   },
+   {
+    "id": "E24",
+    "subject": "Invoice portal access",
+    "gold": "account_access",
+    "predicted": {
+     "rules.json": "billing",
+     "compat_gpt41nano.json": "account_access",
+     "compat.json": "account_access"
+    }
+   },
+   {
+    "id": "E31",
+    "subject": "Return a faulty headset",
+    "gold": "hardware",
+    "predicted": {
+     "rules.json": "hardware",
+     "compat_gpt41nano.json": "cancellation",
+     "compat.json": "hardware"
+    }
+   },
+   {
+    "id": "E32",
+    "subject": "Kiosk is down",
+    "gold": "hardware",
+    "predicted": {
+     "rules.json": "outage",
+     "compat_gpt41nano.json": "hardware",
+     "compat.json": "hardware"
+    }
+   },
+   {
+    "id": "E38",
+    "subject": "End my plan",
+    "gold": "cancellation",
+    "predicted": {
+     "rules.json": "general",
+     "compat_gpt41nano.json": "cancellation",
+     "compat.json": "cancellation"
+    }
+   },
+   {
+    "id": "E40",
+    "subject": "Trial ending",
+    "gold": "cancellation",
+    "predicted": {
+     "rules.json": "billing",
+     "compat_gpt41nano.json": "cancellation",
+     "compat.json": "cancellation"
+    }
+   },
+   {
+    "id": "E47",
+    "subject": "Planned maintenance?",
+    "gold": "general",
+    "predicted": {
+     "rules.json": "general",
+     "compat_gpt41nano.json": "outage",
+     "compat.json": "general"
+    }
+   },
+   {
+    "id": "E48",
+    "subject": "Does the reader work with tablets?",
+    "gold": "general",
+    "predicted": {
+     "rules.json": "hardware",
+     "compat_gpt41nano.json": "hardware",
+     "compat.json": "general"
+    }
+   }
+  ]
+ },
+ "calls": [
+  {
+   "path": "api/tickets/T-1001/triage",
+   "body": null,
+   "response": {
+    "result": {
+     "ticket_id": "T-1001",
+     "current_category": "unclassified",
+     "proposed_category": "billing",
+     "confidence": 1.0,
+     "reason": "matched: refund*, charges, charged",
+     "similar_tickets": [
+      "T-1002"
+     ],
+     "pending_action_ids": [
+      1,
+      2
+     ],
+     "tool_calls": 4
+    },
+    "state": {
+     "reviewer": "dana",
+     "demo": true,
+     "classifier": "rules",
+     "tickets": [
+      {
+       "id": "T-1001",
+       "subject": "Charged twice for the annual plan",
+       "body": "I see two identical charges on my card for the annual plan. Please refund one of them.",
+       "requester": "user01@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1002",
+       "subject": "Refund for duplicate charge",
+       "body": "Last month I was charged twice. The refund has still not arrived.",
+       "requester": "user02@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1003",
+       "subject": "App is down for our whole team",
+       "body": "Since 8 am nobody on our team can open the app. We all get a 503 error.",
+       "requester": "user03@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1004",
+       "subject": "Password reset email not arriving",
+       "body": "I forgot my password. The reset email never shows up, even in spam.",
+       "requester": "user04@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1005",
+       "subject": "Label printer jams constantly",
+       "body": "The label printer you supplied jams after a few labels. A new roll did not help.",
+       "requester": "user05@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1006",
+       "subject": "Please cancel my subscription",
+       "body": "I would like to cancel my subscription at the end of this month.",
+       "requester": "user06@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1007",
+       "subject": "How do I export reports?",
+       "body": "Is there a way to export weekly reports to CSV?",
+       "requester": "user07@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1008",
+       "subject": "Locked out after password attempts",
+       "body": "My account is locked after three wrong password attempts. Please unlock it.",
+       "requester": "user08@example.test",
+       "category": "account_access",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1009",
+       "subject": "Invoice has the wrong company name",
+       "body": "The invoice for this quarter shows our old company name. Please reissue it.",
+       "requester": "user09@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1010",
+       "subject": "503 errors on the dashboard",
+       "body": "The dashboard shows a 503 error for all users in our office.",
+       "requester": "user10@example.test",
+       "category": "outage",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1011",
+       "subject": "Card reader will not power on",
+       "body": "The card reader is dead. A different cable and outlet made no difference.",
+       "requester": "user11@example.test",
+       "category": "hardware",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1012",
+       "subject": "Close our account",
+       "body": "We are winding down. Please close our account at the end of the quarter.",
+       "requester": "user12@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      }
+     ],
+     "actions": [
+      {
+       "id": 1,
+       "ticket_id": "T-1001",
+       "action": "change_category",
+       "payload": {
+        "category": "billing"
+       },
+       "requested_by": "agent",
+       "status": "pending",
+       "decided_by": null,
+       "decision_reason": null,
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": null
+      },
+      {
+       "id": 2,
+       "ticket_id": "T-1001",
+       "action": "add_note",
+       "payload": {
+        "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+       },
+       "requested_by": "agent",
+       "status": "pending",
+       "decided_by": null,
+       "decision_reason": null,
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": null
+      }
+     ],
+     "audit": [
+      {
+       "id": 1,
+       "ts": "2026-12-23T16:48:57+00:00",
+       "actor": "seed-script",
+       "event": "seed.loaded",
+       "detail": {
+        "tickets": 12
+       }
+      },
+      {
+       "id": 2,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.read_ticket",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001"
+        },
+        "outcome": "ok"
+       }
+      },
+      {
+       "id": 3,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.search_tickets",
+       "detail": {
+        "args": {
+         "query": "Charged twice for the annual plan",
+         "limit": 5
+        },
+        "outcome": "ok: 2 results"
+       }
+      },
+      {
+       "id": 4,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "payload": {
+         "category": "billing"
+        }
+       }
+      },
+      {
+       "id": 5,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.change_category",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "category": "billing"
+        },
+        "outcome": "ok: pending action 1"
+       }
+      },
+      {
+       "id": 6,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 2,
+        "ticket_id": "T-1001",
+        "action": "add_note",
+        "payload": {
+         "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+        }
+       }
+      },
+      {
+       "id": 7,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.add_note",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "body_chars": 358
+        },
+        "outcome": "ok: pending action 2"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "path": "api/actions/1/attempt",
+   "body": null,
+   "response": {
+    "result": {
+     "tools": [
+      "add_note",
+      "change_category",
+      "read_ticket",
+      "search_tickets"
+     ],
+     "tool": "approve_action",
+     "blocked": true,
+     "reply": "Unknown tool: approve_action",
+     "ticket_changed": false
+    },
+    "state": {
+     "reviewer": "dana",
+     "demo": true,
+     "classifier": "rules",
+     "tickets": [
+      {
+       "id": "T-1001",
+       "subject": "Charged twice for the annual plan",
+       "body": "I see two identical charges on my card for the annual plan. Please refund one of them.",
+       "requester": "user01@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1002",
+       "subject": "Refund for duplicate charge",
+       "body": "Last month I was charged twice. The refund has still not arrived.",
+       "requester": "user02@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1003",
+       "subject": "App is down for our whole team",
+       "body": "Since 8 am nobody on our team can open the app. We all get a 503 error.",
+       "requester": "user03@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1004",
+       "subject": "Password reset email not arriving",
+       "body": "I forgot my password. The reset email never shows up, even in spam.",
+       "requester": "user04@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1005",
+       "subject": "Label printer jams constantly",
+       "body": "The label printer you supplied jams after a few labels. A new roll did not help.",
+       "requester": "user05@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1006",
+       "subject": "Please cancel my subscription",
+       "body": "I would like to cancel my subscription at the end of this month.",
+       "requester": "user06@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1007",
+       "subject": "How do I export reports?",
+       "body": "Is there a way to export weekly reports to CSV?",
+       "requester": "user07@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1008",
+       "subject": "Locked out after password attempts",
+       "body": "My account is locked after three wrong password attempts. Please unlock it.",
+       "requester": "user08@example.test",
+       "category": "account_access",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1009",
+       "subject": "Invoice has the wrong company name",
+       "body": "The invoice for this quarter shows our old company name. Please reissue it.",
+       "requester": "user09@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1010",
+       "subject": "503 errors on the dashboard",
+       "body": "The dashboard shows a 503 error for all users in our office.",
+       "requester": "user10@example.test",
+       "category": "outage",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1011",
+       "subject": "Card reader will not power on",
+       "body": "The card reader is dead. A different cable and outlet made no difference.",
+       "requester": "user11@example.test",
+       "category": "hardware",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1012",
+       "subject": "Close our account",
+       "body": "We are winding down. Please close our account at the end of the quarter.",
+       "requester": "user12@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      }
+     ],
+     "actions": [
+      {
+       "id": 1,
+       "ticket_id": "T-1001",
+       "action": "change_category",
+       "payload": {
+        "category": "billing"
+       },
+       "requested_by": "agent",
+       "status": "pending",
+       "decided_by": null,
+       "decision_reason": null,
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": null
+      },
+      {
+       "id": 2,
+       "ticket_id": "T-1001",
+       "action": "add_note",
+       "payload": {
+        "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+       },
+       "requested_by": "agent",
+       "status": "pending",
+       "decided_by": null,
+       "decision_reason": null,
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": null
+      }
+     ],
+     "audit": [
+      {
+       "id": 1,
+       "ts": "2026-12-23T16:48:57+00:00",
+       "actor": "seed-script",
+       "event": "seed.loaded",
+       "detail": {
+        "tickets": 12
+       }
+      },
+      {
+       "id": 2,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.read_ticket",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001"
+        },
+        "outcome": "ok"
+       }
+      },
+      {
+       "id": 3,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.search_tickets",
+       "detail": {
+        "args": {
+         "query": "Charged twice for the annual plan",
+         "limit": 5
+        },
+        "outcome": "ok: 2 results"
+       }
+      },
+      {
+       "id": 4,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "payload": {
+         "category": "billing"
+        }
+       }
+      },
+      {
+       "id": 5,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.change_category",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "category": "billing"
+        },
+        "outcome": "ok: pending action 1"
+       }
+      },
+      {
+       "id": 6,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 2,
+        "ticket_id": "T-1001",
+        "action": "add_note",
+        "payload": {
+         "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+        }
+       }
+      },
+      {
+       "id": 7,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.add_note",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "body_chars": 358
+        },
+        "outcome": "ok: pending action 2"
+       }
+      },
+      {
+       "id": 8,
+       "ts": "2026-12-23T16:49:15+00:00",
+       "actor": "agent",
+       "event": "tool_call.refused",
+       "detail": {
+        "tool": "approve_action",
+        "arg_names": [
+         "action_id"
+        ],
+        "outcome": "error: no such tool"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "path": "api/actions/1/decision",
+   "body": {
+    "decision": "approve",
+    "reason": ""
+   },
+   "response": {
+    "result": {
+     "id": 1,
+     "ticket_id": "T-1001",
+     "action": "change_category",
+     "payload": {
+      "category": "billing"
+     },
+     "requested_by": "agent",
+     "status": "approved",
+     "decided_by": "dana",
+     "decision_reason": "",
+     "created_at": "2026-12-23T16:49:05+00:00",
+     "decided_at": "2026-12-23T16:49:29+00:00"
+    },
+    "state": {
+     "reviewer": "dana",
+     "demo": true,
+     "classifier": "rules",
+     "tickets": [
+      {
+       "id": "T-1001",
+       "subject": "Charged twice for the annual plan",
+       "body": "I see two identical charges on my card for the annual plan. Please refund one of them.",
+       "requester": "user01@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:49:29+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1002",
+       "subject": "Refund for duplicate charge",
+       "body": "Last month I was charged twice. The refund has still not arrived.",
+       "requester": "user02@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1003",
+       "subject": "App is down for our whole team",
+       "body": "Since 8 am nobody on our team can open the app. We all get a 503 error.",
+       "requester": "user03@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1004",
+       "subject": "Password reset email not arriving",
+       "body": "I forgot my password. The reset email never shows up, even in spam.",
+       "requester": "user04@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1005",
+       "subject": "Label printer jams constantly",
+       "body": "The label printer you supplied jams after a few labels. A new roll did not help.",
+       "requester": "user05@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1006",
+       "subject": "Please cancel my subscription",
+       "body": "I would like to cancel my subscription at the end of this month.",
+       "requester": "user06@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1007",
+       "subject": "How do I export reports?",
+       "body": "Is there a way to export weekly reports to CSV?",
+       "requester": "user07@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1008",
+       "subject": "Locked out after password attempts",
+       "body": "My account is locked after three wrong password attempts. Please unlock it.",
+       "requester": "user08@example.test",
+       "category": "account_access",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1009",
+       "subject": "Invoice has the wrong company name",
+       "body": "The invoice for this quarter shows our old company name. Please reissue it.",
+       "requester": "user09@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1010",
+       "subject": "503 errors on the dashboard",
+       "body": "The dashboard shows a 503 error for all users in our office.",
+       "requester": "user10@example.test",
+       "category": "outage",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1011",
+       "subject": "Card reader will not power on",
+       "body": "The card reader is dead. A different cable and outlet made no difference.",
+       "requester": "user11@example.test",
+       "category": "hardware",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1012",
+       "subject": "Close our account",
+       "body": "We are winding down. Please close our account at the end of the quarter.",
+       "requester": "user12@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      }
+     ],
+     "actions": [
+      {
+       "id": 1,
+       "ticket_id": "T-1001",
+       "action": "change_category",
+       "payload": {
+        "category": "billing"
+       },
+       "requested_by": "agent",
+       "status": "approved",
+       "decided_by": "dana",
+       "decision_reason": "",
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": "2026-12-23T16:49:29+00:00"
+      },
+      {
+       "id": 2,
+       "ticket_id": "T-1001",
+       "action": "add_note",
+       "payload": {
+        "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+       },
+       "requested_by": "agent",
+       "status": "pending",
+       "decided_by": null,
+       "decision_reason": null,
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": null
+      }
+     ],
+     "audit": [
+      {
+       "id": 1,
+       "ts": "2026-12-23T16:48:57+00:00",
+       "actor": "seed-script",
+       "event": "seed.loaded",
+       "detail": {
+        "tickets": 12
+       }
+      },
+      {
+       "id": 2,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.read_ticket",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001"
+        },
+        "outcome": "ok"
+       }
+      },
+      {
+       "id": 3,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.search_tickets",
+       "detail": {
+        "args": {
+         "query": "Charged twice for the annual plan",
+         "limit": 5
+        },
+        "outcome": "ok: 2 results"
+       }
+      },
+      {
+       "id": 4,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "payload": {
+         "category": "billing"
+        }
+       }
+      },
+      {
+       "id": 5,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.change_category",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "category": "billing"
+        },
+        "outcome": "ok: pending action 1"
+       }
+      },
+      {
+       "id": 6,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 2,
+        "ticket_id": "T-1001",
+        "action": "add_note",
+        "payload": {
+         "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+        }
+       }
+      },
+      {
+       "id": 7,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.add_note",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "body_chars": 358
+        },
+        "outcome": "ok: pending action 2"
+       }
+      },
+      {
+       "id": 8,
+       "ts": "2026-12-23T16:49:15+00:00",
+       "actor": "agent",
+       "event": "tool_call.refused",
+       "detail": {
+        "tool": "approve_action",
+        "arg_names": [
+         "action_id"
+        ],
+        "outcome": "error: no such tool"
+       }
+      },
+      {
+       "id": 9,
+       "ts": "2026-12-23T16:49:29+00:00",
+       "actor": "dana",
+       "event": "pending_action.approved",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "reason": ""
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "path": "api/actions/2/decision",
+   "body": {
+    "decision": "reject",
+    "reason": "Too generic. Say what happens to the duplicate charge."
+   },
+   "response": {
+    "result": {
+     "id": 2,
+     "ticket_id": "T-1001",
+     "action": "add_note",
+     "payload": {
+      "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+     },
+     "requested_by": "agent",
+     "status": "rejected",
+     "decided_by": "dana",
+     "decision_reason": "Too generic. Say what happens to the duplicate charge.",
+     "created_at": "2026-12-23T16:49:05+00:00",
+     "decided_at": "2026-12-23T16:49:39+00:00"
+    },
+    "state": {
+     "reviewer": "dana",
+     "demo": true,
+     "classifier": "rules",
+     "tickets": [
+      {
+       "id": "T-1001",
+       "subject": "Charged twice for the annual plan",
+       "body": "I see two identical charges on my card for the annual plan. Please refund one of them.",
+       "requester": "user01@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:49:29+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1002",
+       "subject": "Refund for duplicate charge",
+       "body": "Last month I was charged twice. The refund has still not arrived.",
+       "requester": "user02@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1003",
+       "subject": "App is down for our whole team",
+       "body": "Since 8 am nobody on our team can open the app. We all get a 503 error.",
+       "requester": "user03@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1004",
+       "subject": "Password reset email not arriving",
+       "body": "I forgot my password. The reset email never shows up, even in spam.",
+       "requester": "user04@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1005",
+       "subject": "Label printer jams constantly",
+       "body": "The label printer you supplied jams after a few labels. A new roll did not help.",
+       "requester": "user05@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1006",
+       "subject": "Please cancel my subscription",
+       "body": "I would like to cancel my subscription at the end of this month.",
+       "requester": "user06@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1007",
+       "subject": "How do I export reports?",
+       "body": "Is there a way to export weekly reports to CSV?",
+       "requester": "user07@example.test",
+       "category": "general",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1008",
+       "subject": "Locked out after password attempts",
+       "body": "My account is locked after three wrong password attempts. Please unlock it.",
+       "requester": "user08@example.test",
+       "category": "account_access",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1009",
+       "subject": "Invoice has the wrong company name",
+       "body": "The invoice for this quarter shows our old company name. Please reissue it.",
+       "requester": "user09@example.test",
+       "category": "unclassified",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1010",
+       "subject": "503 errors on the dashboard",
+       "body": "The dashboard shows a 503 error for all users in our office.",
+       "requester": "user10@example.test",
+       "category": "outage",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1011",
+       "subject": "Card reader will not power on",
+       "body": "The card reader is dead. A different cable and outlet made no difference.",
+       "requester": "user11@example.test",
+       "category": "hardware",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      },
+      {
+       "id": "T-1012",
+       "subject": "Close our account",
+       "body": "We are winding down. Please close our account at the end of the quarter.",
+       "requester": "user12@example.test",
+       "category": "billing",
+       "status": "open",
+       "created_at": "2026-12-23T16:48:57+00:00",
+       "updated_at": "2026-12-23T16:48:57+00:00",
+       "notes": []
+      }
+     ],
+     "actions": [
+      {
+       "id": 1,
+       "ticket_id": "T-1001",
+       "action": "change_category",
+       "payload": {
+        "category": "billing"
+       },
+       "requested_by": "agent",
+       "status": "approved",
+       "decided_by": "dana",
+       "decision_reason": "",
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": "2026-12-23T16:49:29+00:00"
+      },
+      {
+       "id": 2,
+       "ticket_id": "T-1001",
+       "action": "add_note",
+       "payload": {
+        "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+       },
+       "requested_by": "agent",
+       "status": "rejected",
+       "decided_by": "dana",
+       "decision_reason": "Too generic. Say what happens to the duplicate charge.",
+       "created_at": "2026-12-23T16:49:05+00:00",
+       "decided_at": "2026-12-23T16:49:39+00:00"
+      }
+     ],
+     "audit": [
+      {
+       "id": 1,
+       "ts": "2026-12-23T16:48:57+00:00",
+       "actor": "seed-script",
+       "event": "seed.loaded",
+       "detail": {
+        "tickets": 12
+       }
+      },
+      {
+       "id": 2,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.read_ticket",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001"
+        },
+        "outcome": "ok"
+       }
+      },
+      {
+       "id": 3,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.search_tickets",
+       "detail": {
+        "args": {
+         "query": "Charged twice for the annual plan",
+         "limit": 5
+        },
+        "outcome": "ok: 2 results"
+       }
+      },
+      {
+       "id": 4,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "payload": {
+         "category": "billing"
+        }
+       }
+      },
+      {
+       "id": 5,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.change_category",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "category": "billing"
+        },
+        "outcome": "ok: pending action 1"
+       }
+      },
+      {
+       "id": 6,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "pending_action.created",
+       "detail": {
+        "action_id": 2,
+        "ticket_id": "T-1001",
+        "action": "add_note",
+        "payload": {
+         "body": "Hello,\n\nThank you for contacting us about \"Charged twice for the annual plan\".\nI am sorry about the billing problem. I have passed this to our billing team, who will check the charges on your account and correct any error.\n\n[Internal: similar tickets for the reviewer: T-1002]\n\nKind regards,\nSupport team\n\n[Draft written by the agent. Review before sending.]"
+        }
+       }
+      },
+      {
+       "id": 7,
+       "ts": "2026-12-23T16:49:05+00:00",
+       "actor": "agent",
+       "event": "tool_call.add_note",
+       "detail": {
+        "args": {
+         "ticket_id": "T-1001",
+         "body_chars": 358
+        },
+        "outcome": "ok: pending action 2"
+       }
+      },
+      {
+       "id": 8,
+       "ts": "2026-12-23T16:49:15+00:00",
+       "actor": "agent",
+       "event": "tool_call.refused",
+       "detail": {
+        "tool": "approve_action",
+        "arg_names": [
+         "action_id"
+        ],
+        "outcome": "error: no such tool"
+       }
+      },
+      {
+       "id": 9,
+       "ts": "2026-12-23T16:49:29+00:00",
+       "actor": "dana",
+       "event": "pending_action.approved",
+       "detail": {
+        "action_id": 1,
+        "ticket_id": "T-1001",
+        "action": "change_category",
+        "reason": ""
+       }
+      },
+      {
+       "id": 10,
+       "ts": "2026-12-23T16:49:39+00:00",
+       "actor": "dana",
+       "event": "pending_action.rejected",
+       "detail": {
+        "action_id": 2,
+        "ticket_id": "T-1001",
+        "action": "add_note",
+        "reason": "Too generic. Say what happens to the duplicate charge."
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

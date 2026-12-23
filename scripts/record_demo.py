@@ -52,7 +52,7 @@ def encode(video: Path) -> None:
         [ffmpeg, "-y", "-loglevel", "error", "-i", str(video), "-c:v", "libx264", "-pix_fmt", "yuv420p",
          "-crf", "24", "-movflags", "+faststart", str(MEDIA / "demo.mp4")],
         [ffmpeg, "-y", "-loglevel", "error", "-i", str(video), "-vf",
-         "fps=2,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];"
+         "fps=2,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
          "[b][p]paletteuse=dither=none:diff_mode=rectangle", str(MEDIA / "demo.gif")],
     ]
     for process in [subprocess.Popen(job) for job in jobs]:
