@@ -1,8 +1,9 @@
 """Classification and reply drafting behind one interface.
 
-Two implementations:
+Three implementations:
   RulesClassifier - deterministic keyword rules. Runs offline. This is the measured baseline.
-  LLMClassifier   - Anthropic API adapter. NOT run in the build environment (no API key).
+  LLMClassifier   - Anthropic API adapter. Tested with a fake client only, never against the API.
+  OpenAICompatClassifier - any OpenAI-compatible API. Used for the saved model runs.
 """
 from __future__ import annotations
 

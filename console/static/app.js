@@ -63,7 +63,7 @@ const replay = {
     if (path === "api/state") return this.data.start;
     if (path === "api/evals") return this.data.evals;
     if (path === "api/demo/reset") { this.next = 0; return { result: null, state: this.data.start }; }
-    if (!this.can(path, body && body.decision)) throw new ApiError("This step is not in the recording.", 409);
+    if (!this.can(path, body?.decision)) throw new ApiError("This step is not in the recording.", 409);
     return this.data.calls[this.next++].response;
   },
   can(path, decision) {

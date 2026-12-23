@@ -1,4 +1,3 @@
-# Not built or run by the author: the build environment had no Docker daemon.
 FROM python:3.13-slim
 WORKDIR /app
 COPY requirements.txt .

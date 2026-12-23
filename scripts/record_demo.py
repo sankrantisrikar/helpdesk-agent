@@ -24,7 +24,7 @@ from playwright.sync_api import Error, sync_playwright
 from .live_console import ROOT, running_console
 
 MEDIA, REPLAY, STATIC = ROOT / "docs" / "media", ROOT / "docs" / "demo", ROOT / "console" / "static"
-SIZE = {"width": 1280, "height": 800}
+SIZE = {"width": 1440, "height": 900}
 READ_SECONDS = [7, 9, 12, 9, 10, 11, 12]  # time to read each step before the next click
 
 
@@ -52,7 +52,7 @@ def encode(video: Path) -> None:
         [ffmpeg, "-y", "-loglevel", "error", "-i", str(video), "-c:v", "libx264", "-pix_fmt", "yuv420p",
          "-crf", "24", "-movflags", "+faststart", str(MEDIA / "demo.mp4")],
         [ffmpeg, "-y", "-loglevel", "error", "-i", str(video), "-vf",
-         "fps=4,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];"
+         "fps=2,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];"
          "[b][p]paletteuse=dither=none:diff_mode=rectangle", str(MEDIA / "demo.gif")],
     ]
     for process in [subprocess.Popen(job) for job in jobs]:

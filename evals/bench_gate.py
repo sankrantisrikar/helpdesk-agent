@@ -1,4 +1,4 @@
-"""What does the approval gate cost in time? Takes about ten seconds.
+"""What does the approval gate cost in time? Takes a few seconds.
 
   python -m evals.bench_gate      # writes evals/results/gate_latency.json
 
@@ -53,10 +53,16 @@ async def over_mcp(path: str) -> tuple[list[float], list[float]]:
             await session.call_tool("add_note", {"ticket_id": TICKET, "body": f"note {i}"})
             if i >= WARMUP:
                 calls.append(time.perf_counter() - start)
+        store = Store(path)
         for _ in range(N_TRIAGE):
+            # Clear the last run's proposals, or this would only time the duplicate check.
+            for action in store.list_actions("pending"):
+                if action["ticket_id"] == "T-1003":
+                    store.decide_action(action["id"], "dana", approve=False)
             start = time.perf_counter()
             await triage(session, "T-1003", RulesClassifier())
             runs.append(time.perf_counter() - start)
+        store.close()
     return calls, runs
 
 
