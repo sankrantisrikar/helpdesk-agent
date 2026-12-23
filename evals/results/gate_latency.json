@@ -1,0 +1,28 @@
+{
+  "measured_at": "2026-12-23T16:45:29+00:00",
+  "python": "3.13.5",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "results": {
+    "direct_write_no_gate": {
+      "n": 500,
+      "median_ms": 0.197,
+      "p95_ms": 0.366
+    },
+    "propose_and_approve_in_process": {
+      "n": 500,
+      "median_ms": 0.724,
+      "p95_ms": 0.947
+    },
+    "propose_over_mcp_stdio": {
+      "n": 500,
+      "median_ms": 1.145,
+      "p95_ms": 1.346
+    },
+    "full_triage_rules_over_mcp": {
+      "n": 60,
+      "median_ms": 3.639,
+      "p95_ms": 4.207
+    }
+  }
+}
